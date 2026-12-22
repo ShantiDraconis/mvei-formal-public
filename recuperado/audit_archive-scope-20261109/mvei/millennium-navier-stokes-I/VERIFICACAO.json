@@ -1,0 +1,439 @@
+{
+ "generated_at": "2026-11-05T15:19:16+00:00",
+ "standard_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "source_repository": "ShantiDraconis/millennium-navier-stokes-I",
+ "verified_commit": "c5d4b8d973252dfc223c4a911368a0bf019c3706",
+ "projects": [
+  {
+   "repo": "millennium-navier-stokes-I",
+   "path": "formal",
+   "toolchain": "",
+   "toolchain_used": "padrão do elan",
+   "needs_mathlib": false,
+   "build_ok": true,
+   "build_seconds": 0.0,
+   "build_error": "",
+   "sorry_warnings": 1,
+   "reconstructed": true,
+   "bridges": [
+    {
+     "repo": "millennium-navier-stokes-I",
+     "project": "formal",
+     "theorem": "ATKTerminalStaging.terminal_closure",
+     "statement": "∀ (ExactEndpoint : Prop), ExactEndpoint",
+     "verdict": "refutável",
+     "tactic": "intro h; simp_all",
+     "attempts": [
+      "fechar: decide",
+      "fechar: rfl",
+      "fechar: trivial",
+      "fechar: simp",
+      "fechar: omega",
+      "fechar: simp_all",
+      "fechar: exact?",
+      "refutar: intro h; simp_all"
+     ]
+    }
+   ],
+   "declared_axioms": [],
+   "theorems": [
+    {
+     "name": "ATKTerminalStaging.terminal_closure",
+     "module": "ATKTerminalStaging",
+     "axioms": [
+      "sorryAx"
+     ],
+     "statement": "∀ (ExactEndpoint : Prop), ExactEndpoint",
+     "status": "aberto-sorry"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.close",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} (self : DirectEndpointRule.Rule Source Witness Endpoint)   (w : Witness), self.Valid w → Endpoint",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.mk.inj",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} {Valid : Witness → Prop} {produce : Source → ∃ w, Valid w}   {close : ∀ (w : Witness), Valid w → Endpoint} {Valid_1 : Witness → Prop} {produce_1 : Source → ∃ w, Valid_1 w}   {close_1 : ∀ (w : Witness), Valid_1 w → Endpoint},   { Valid := Valid, produce := produce, close := close } =       { Valid := Valid_1, produce := produce_1, close := clos",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.mk.injEq",
+     "module": "DirectEndpointRule",
+     "axioms": [
+      "propext"
+     ],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} (Valid : Witness → Prop) (produce : Source → ∃ w, Valid w)   (close : ∀ (w : Witness), Valid w → Endpoint) (Valid_1 : Witness → Prop) (produce_1 : Source → ∃ w, Valid_1 w)   (close_1 : ∀ (w : Witness), Valid_1 w → Endpoint),   ({ Valid := Valid, produce := produce, close := close } =       { Valid := Valid_1, produce := produce_1, close := clo",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.mk.sizeOf_spec",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} [inst : SizeOf Source] [inst_1 : SizeOf Witness]   [inst_2 : SizeOf Endpoint] (Valid : Witness → Prop) (produce : Source → ∃ w, Valid w)   (close : ∀ (w : Witness), Valid w → Endpoint), sizeOf { Valid := Valid, produce := produce, close := close } = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.produce",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} (self : DirectEndpointRule.Rule Source Witness Endpoint),   Source → ∃ w, self.Valid w",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.endpoint.sizeOf_spec",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "sizeOf DirectEndpointRule.Stage.endpoint = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.ofNat_ctorIdx",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ (x : DirectEndpointRule.Stage), DirectEndpointRule.Stage.ofNat x.ctorIdx = x",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.source.sizeOf_spec",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "sizeOf DirectEndpointRule.Stage.source = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.verified.sizeOf_spec",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "sizeOf DirectEndpointRule.Stage.verified = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.witness.sizeOf_spec",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "sizeOf DirectEndpointRule.Stage.witness = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.StrictProgress.decreases",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {State : Type u} (self : DirectEndpointRule.StrictProgress State) (s : State), self.rank (self.step s) < self.rank s",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.StrictProgress.mk.inj",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {State : Type u} {rank : State → Nat} {step : State → State} {decreases : ∀ (s : State), rank (step s) < rank s}   {rank_1 : State → Nat} {step_1 : State → State} {decreases_1 : ∀ (s : State), rank_1 (step_1 s) < rank_1 s},   { rank := rank, step := step, decreases := decreases } =       { rank := rank_1, step := step_1, decreases := decreases_1 } →     rank = rank_1 ∧ step = step_1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.StrictProgress.mk.injEq",
+     "module": "DirectEndpointRule",
+     "axioms": [
+      "propext"
+     ],
+     "statement": "∀ {State : Type u} (rank : State → Nat) (step : State → State) (decreases : ∀ (s : State), rank (step s) < rank s)   (rank_1 : State → Nat) (step_1 : State → State) (decreases_1 : ∀ (s : State), rank_1 (step_1 s) < rank_1 s),   ({ rank := rank, step := step, decreases := decreases } =       { rank := rank_1, step := step_1, decreases := decreases_1 }) =     (rank = rank_1 ∧ step = step_1)",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.StrictProgress.mk.sizeOf_spec",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {State : Type u} [inst : SizeOf State] (rank : State → Nat) (step : State → State)   (decreases : ∀ (s : State), rank (step s) < rank s), sizeOf { rank := rank, step := step, decreases := decreases } = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.direct_endpoint",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} (r : DirectEndpointRule.Rule Source Witness Endpoint),   Source → Endpoint",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.forwardDependency_wellFounded",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "WellFounded DirectEndpointRule.forwardDependency",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.no_infinite_descent",
+     "module": "DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {State : Type u} (p : DirectEndpointRule.StrictProgress State), WellFounded fun a b => p.rank a < p.rank b",
+     "status": "fechado"
+    }
+   ],
+   "integrity": [],
+   "note": "AVULSO: arquivos .lean sem lakefile; o MVEI montou um projeto com ATKTerminalStaging, DirectEndpointRule",
+   "corrections": [],
+   "lakefile_gerado": "import Lake\nopen Lake DSL\n\npackage mveiReconstruido\n\n@[default_target] lean_lib MveiReconstruido where\n  srcDir := \".\"\n  globs := #[.one `ATKTerminalStaging, .one `DirectEndpointRule]\n",
+   "avulso": true,
+   "salvage": [],
+   "preenchimento": [],
+   "summary": {
+    "fechado": 17,
+    "aberto-sorry": 1,
+    "condicional": 0
+   },
+   "hora_commit_mvei": 1793812370
+  },
+  {
+   "repo": "millennium-navier-stokes-I",
+   "path": "src/formalization",
+   "toolchain": "",
+   "toolchain_used": "padrão do elan",
+   "needs_mathlib": true,
+   "build_ok": false,
+   "build_seconds": 0.0,
+   "build_error": "",
+   "sorry_warnings": 0,
+   "reconstructed": false,
+   "bridges": [],
+   "declared_axioms": [],
+   "theorems": [],
+   "integrity": [],
+   "note": "AVULSO: arquivos .lean sem lakefile; a configuração original não compila; o MVEI reconstruiu o lakefile com o Mathlib v4.19.0, mas o código também não compila: error: ././././NS_collapse.lean:21:5: unexpected token 'ℝ'; expected identifier | error: ././././NS_collapse.lean:49:18: function expected at",
+   "corrections": [],
+   "lakefile_gerado": "",
+   "avulso": true,
+   "salvage": [
+    {
+     "arquivo": "src/formalization/NS_collapse.lean",
+     "linha": 159,
+     "nome": "collapse_contrapositive",
+     "status": "erro",
+     "axioms": [
+      "blowup_enstrophy",
+      "collapse_parameter",
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 166: rcases tactic failed: h_blowup : no_blowup sol → False is not an inductive datatype",
+     "coluna": 9,
+     "trecho": "  obtain ⟦⟨⟧T, hT⟩ := h_blowup"
+    },
+    {
+     "arquivo": "src/formalization/NS_collapse.lean",
+     "linha": 173,
+     "nome": "NS_no_blowup_if_I_ne_1",
+     "status": "erro",
+     "axioms": [
+      "blowup_enstrophy",
+      "collapse_parameter",
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 183: linarith failed to find a contradiction case a NS_solution : Sort u_1 sol : NS_solution h_coherent : ∀ t ≥ 0, I t ≠ 1 t : ℝ a✝ : 0 > t ⊢ False failed",
+     "coluna": 63,
+     "trecho": "ol (fun t => h_coherent t (by ⟦l⟧inarith))"
+    },
+    {
+     "arquivo": "src/formalization/NS_collapse.lean",
+     "linha": 194,
+     "nome": "two_phase_picture",
+     "status": "aberto-sorry",
+     "axioms": [
+      "blowup_enstrophy",
+      "collapse_parameter",
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "src/formalization/NS_collapse.lean",
+     "linha": 208,
+     "nome": "coherent_implies_global_smoothness",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 212: function expected at is_smooth term has type ?m.10065",
+     "coluna": 8,
+     "trecho": "  (∀ t, ⟦i⟧s_smooth (sol.u · t)) := by"
+    },
+    {
+     "arquivo": "src/formalization/NS_collapse.lean",
+     "linha": 235,
+     "nome": "smooth_flow_no_defect",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "src/formalization/NS_collapse.lean",
+     "linha": 240,
+     "nome": "collapse_extreme_defect",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    }
+   ],
+   "preenchimento": [],
+   "summary": {
+    "fechado": 0,
+    "aberto-sorry": 0,
+    "condicional": 0
+   },
+   "hora_commit_mvei": 1793812370
+  },
+  {
+   "repo": "millennium-navier-stokes-I",
+   "path": "src/lean",
+   "toolchain": "",
+   "toolchain_used": "padrão do elan",
+   "needs_mathlib": true,
+   "build_ok": false,
+   "build_seconds": 0.0,
+   "build_error": "",
+   "sorry_warnings": 0,
+   "reconstructed": false,
+   "bridges": [],
+   "declared_axioms": [],
+   "theorems": [],
+   "integrity": [],
+   "note": "AVULSO: arquivos .lean sem lakefile; a configuração original não compila; o MVEI reconstruiu o lakefile com o Mathlib v4.19.0, mas o código também não compila: error: ././././collapse_axioms.lean:58:4: invalid field notation, type is not of the form (C ...) where C is a constant | error: ././././collapse_axioms.lean:68:4: invalid field notation, type is not of the form (C ...) where C is a constant",
+   "corrections": [],
+   "lakefile_gerado": "",
+   "avulso": true,
+   "salvage": [
+    {
+     "arquivo": "src/lean/CI_numbers.lean",
+     "linha": 69,
+     "nome": "NavierStokesCollapse.CINumber.I_mul_I",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 71: unsolved goals ⊢ { re := 0, im := Real.mul✝ 0 0 * 2 } = 0 ∧ { re := -Real.mul✝ 0 0 + Real.mul✝ 0 1, im := Real.mul✝ 0 0 + Real.mul✝ 0 1 } = 0 ∧ { re := 0, im := Real.mul✝ 0 0 * 2 } * 2 + { re := -Real.mul✝ 0 0 + Real.mul✝ 1 1, im := Real.mu",
+     "coluna": 31,
+     "trecho": "heorem I_mul_I : I * I = S := ⟦b⟧y"
+    },
+    {
+     "arquivo": "src/lean/CI_numbers.lean",
+     "linha": 108,
+     "nome": "NavierStokesCollapse.CINumber.I_isAnomalous",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 112: no goals to be solved",
+     "coluna": 2,
+     "trecho": "  ⟦c⟧onstructor",
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; done) | (simp_all [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; done) | (unfold NavierStokesCollapse.CINumber.I NavierStokesCollapse.CINumber.isAnomalous; decide; done) | (unfold NavierStokesCollapse.CINumber.I NavierStokesCollapse.CINumber.isAnomalous; rfl; done) | (simp [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; omega; done) | (intros; simp only [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; omega; done) | (intros; simp_all [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; done) | (intro x; cases x <;> simp [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; done) | (constructor <;> simp [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; done) | (norm_num [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; done) | (intros; norm_num [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous] at *; done) | (simp [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; ring; done) | (unfold NavierStokesCollapse.CINumber.I NavierStokesCollapse.CINumber.isAnomalous; ring; done) | (simp [NavierStokesCollapse.CINumber.I, NavierStokesCollapse.CINumber.isAnomalous]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "src/lean/CI_numbers.lean",
+     "linha": 115,
+     "nome": "NavierStokesCollapse.CINumber.S_isCollapsed",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 119: no goals to be solved",
+     "coluna": 2,
+     "trecho": "  ⟦e⟧xact one_ne_zero",
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; done) | (simp_all [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; done) | (unfold NavierStokesCollapse.CINumber.S NavierStokesCollapse.CINumber.isCollapsed; decide; done) | (unfold NavierStokesCollapse.CINumber.S NavierStokesCollapse.CINumber.isCollapsed; rfl; done) | (simp [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; omega; done) | (intros; simp only [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; omega; done) | (intros; simp_all [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; done) | (intro x; cases x <;> simp [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; done) | (constructor <;> simp [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; done) | (norm_num [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; done) | (intros; norm_num [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed] at *; done) | (simp [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; ring; done) | (unfold NavierStokesCollapse.CINumber.S NavierStokesCollapse.CINumber.isCollapsed; ring; done) | (simp [NavierStokesCollapse.CINumber.S, NavierStokesCollapse.CINumber.isCollapsed]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "src/lean/CI_numbers.lean",
+     "linha": 120,
+     "nome": "NavierStokesCollapse.CINumber.critical_iso_complex",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "src/lean/global_existence.lean",
+     "linha": 56,
+     "nome": "NavierStokesCollapse.collapse_lemma_1",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "collapse_axioms"
+     ],
+     "erro": "linha 68: function expected at CollapseAxioms term has type ?m.2946",
+     "coluna": 14,
+     "trecho": "    (axioms : ⟦C⟧ollapseAxioms constants)",
+     "motivo": "importa collapse_axioms, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "src/lean/global_existence.lean",
+     "linha": 72,
+     "nome": "NavierStokesCollapse.regularity_lemma",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "collapse_axioms"
+     ]
+    },
+    {
+     "arquivo": "src/lean/global_existence.lean",
+     "linha": 86,
+     "nome": "NavierStokesCollapse.main_theorem",
+     "status": "nao_alcancado",
+     "axioms": [],
+     "dependencia_com_sorry": [
+      "collapse_axioms"
+     ],
+     "erro": "linha 97: function expected at CollapseAxioms term has type ?m.3060",
+     "coluna": 12,
+     "trecho": "  (axioms : ⟦C⟧ollapseAxioms constants)",
+     "motivo": "importa collapse_axioms, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    }
+   ],
+   "preenchimento": [],
+   "summary": {
+    "fechado": 0,
+    "aberto-sorry": 0,
+    "condicional": 0
+   },
+   "hora_commit_mvei": 1793812370
+  }
+ ]
+}

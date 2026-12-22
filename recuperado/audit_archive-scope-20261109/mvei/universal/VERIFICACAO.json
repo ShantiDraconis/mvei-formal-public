@@ -1,0 +1,4550 @@
+{
+ "generated_at": "2026-11-05T15:19:16+00:00",
+ "standard_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "source_repository": "ShantiDraconis/universal",
+ "verified_commit": "459428bdf95732b15340106312929cb6c0f4ba23",
+ "projects": [
+  {
+   "repo": "universal",
+   "path": ".",
+   "toolchain": "leanprover/lean4:stable",
+   "toolchain_used": "leanprover/lean4:v4.19.0",
+   "needs_mathlib": true,
+   "build_ok": false,
+   "build_seconds": 0.0,
+   "build_error": "o download do Mathlib falhou: error: lakefile.lean:46:8: `mathlib` has already been declared | error: lakefile.lean:50:9: `Lake.CustomOut.Universal` has already been declared | error: lakefile.lean:50:9: `Universal` has already been declared",
+   "sorry_warnings": 146,
+   "reconstructed": true,
+   "bridges": [],
+   "declared_axioms": [],
+   "theorems": [],
+   "integrity": [],
+   "note": "CORRIGIDO PELO MVEI (imports-no-topo, renomear-imports-mathlib, tatica-encontrada, vocabulario-lean4, z-provas-reparadas, zy-enunciados-do-autor, zz-refutacoes): imports movidos para o início (antes de comentários de módulo ou de documentação) em 2 arquivo(s); 57 import(s) trocados pelo nome do módulo na versão do Mathlib do projeto, em 40 arquivo(s); 8 prova(s) trocada(s) pela tática que o MVEI achou para o mesmo enunciado (axiomas viram teoremas), em 4 arquivo(s); trocas de grafia com o mesmo nome e o mesmo enunciado em 63 arquivo(s): abbrev 1, binder 4, campos_multiplos 15, docstring 30, import_ausente 2, integral 3, lambda 91, nomes_mathlib 66, noncomputable 36, notacao 4, notacao_escopo 14, soma_em 1, tatica_mathlib 5, tipos_numericos 1; 43 prova(s) reescrita(s), conferidas no Lean do projeto: hasComplexDerivAt_iff, iteratedDerivative_eq_nthDeriv, mvt_geometric, mean_value_inequality, mean_value_bounds, deriv_zero_const, rolle, cauchy_mean_value, first_deriv_test_max, first_deriv_test_min, second_deriv_test_max, second_deriv_test_min, euler_formula, cauchy_schwarz, parallelogram_law, integral_add, integral_mono, monotone_convergence, riemann_lebesgue_eq, finite_union_measurable, closed_measurable, continuous_measurable, nowhere_dense_union, nowhere_dense_is_meager, connected_ivt, connectedComponent_isConnected, connectedComponent_maximal, same_component_iff, pathComponent_isPathConnected, pathComponent_subset_connectedComponent, ivt_connected, continuous_iff_preimage_closed, epsilon_delta_iff_continuous, holder_is_continuous, continuous_iff_semicontinuous, tietze_extension, tietze_extension, limit_unique, continuous_pi_iff, subspace_open_iff, dense_of_separates, uniform_open_iff, closed_in_complete_is_complete; 31 enunciado(s) reescrito(s) a pedido do autor, conferidos no Lean do projeto: holomorphic_of_cauchy_riemann, cauchy_riemann, holomorphic_mul, Jacobians, divergence_theorem, mean_value_theorem, darboux, TaylorSeries, converges_inside_radius, diverges_outside_radius, hadamard_formula, change_of_variables, SigmaAlgebras, generatedSigmaAlgebra, DynkinSystem, dynkin_pi_lambda, Connectedness, connected_iff_clopen, interval_connected, convex_path_connected, exponential_law, embedding_homeo_range, finite_prod_metric, productBasis_isBasis, box_finer_than_product, piTopology', quotient_map_continuous, countable_prod_metrizable, weierstrass_approximation, metric_uniformity_basis, completelyRegular_uniformizable; 4 negação(ões) provada(s) no kernel: interval_connected, convex_path_connected, darboux, change_of_variables. RECONSTRUÍDO: a configuração original não compila; o MVEI gerou um lakefile com BSD, Complexity, Core, Fluid, Gravity, Hodge, Horizon, Lakefile, MVEI_Refutacoes_Connectedness, MVEI_Refutacoes_Integrals, MVEI_Refutacoes_RealDifferentiability, Main, Unified, YangMills, Zeta e o Mathlib v4.19.0 e compilou o que foi possível (erros restantes: error: ./././lean4/Complexity/BooleanFunctions.lean:150:39: function expected at | error: ./././lean4/Complexity/BooleanFunctions.lean:150:45: function expected at)",
+   "corrections": [
+    "imports-no-topo",
+    "renomear-imports-mathlib",
+    "tatica-encontrada",
+    "vocabulario-lean4",
+    "z-provas-reparadas",
+    "zy-enunciados-do-autor",
+    "zz-refutacoes"
+   ],
+   "lakefile_gerado": "import Lake\nopen Lake DSL\n\npackage mveiReconstruido\n\nrequire mathlib from git\n  \"https://github.com/leanprover-community/mathlib4\" @ \"v4.19.0\"\n\n@[default_target] lean_lib MveiReconstruido where\n  srcDir := \"lean4\"\n  globs := #[.one `BSD.BSDStatementFormal, .one `BSD.BSD_CompleteFramework, .one `BSD.EllipticCurves, .one `BSD.LFunctionDefinition, .one `BSD.MordellWeil, .one `BSD.OrderOfVanishing, .submodules `Complexity, .submodules `Core, .submodules `Fluid, .submodules `Gravity, .submodules `Hodge, .submodules `Horizon, .one `Lakefile, .one `MVEI_Refutacoes_Connectedness, .one `MVEI_Refutacoes_Integrals, .one `MVEI_Refutacoes_RealDifferentiability, .one `Main, .submodules `Unified, .submodules `YangMills, .submodules `Zeta]\n",
+   "avulso": false,
+   "salvage": [
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 49,
+     "nome": "ComplexDifferentiability.hasComplexDerivAt_iff",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 61,
+     "nome": "ComplexDifferentiability.cauchy_riemann",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 72,
+     "nome": "ComplexDifferentiability.holomorphic_of_cauchy_riemann",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 92,
+     "nome": "ComplexDifferentiability.holomorphic_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 97,
+     "nome": "ComplexDifferentiability.holomorphic_add",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 103,
+     "nome": "ComplexDifferentiability.holomorphic_mul",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 109,
+     "nome": "ComplexDifferentiability.holomorphic_comp",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 128,
+     "nome": "ComplexDifferentiability.holomorphic_iff_wirtinger_conj_zero",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 142,
+     "nome": "ComplexDifferentiability.holomorphic_real_part_harmonic",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 148,
+     "nome": "ComplexDifferentiability.holomorphic_imag_part_harmonic",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 154,
+     "nome": "ComplexDifferentiability.harmonic_conjugate_exists",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 160: application type mismatch (fderiv ℝ u p) ![1, 0] argument ![1, 0] has type Fin (Nat.succ 0).succ → ?m.33459 : Type ?u.33458 but is expected to have type ℝ × ℝ : Type",
+     "coluna": 19,
+     "trecho": "      fderiv ℝ u p ⟦!⟧[1, 0] = fderiv ℝ v p ![0, 1]"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 169,
+     "nome": "ComplexDifferentiability.conformal_preserves_angles",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 180,
+     "nome": "ComplexDifferentiability.mobius_conformal",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 186,
+     "nome": "ComplexDifferentiability.holomorphic_has_power_series",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 196,
+     "nome": "ComplexDifferentiability.power_series_coeff",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 203,
+     "nome": "ComplexDifferentiability.zeros_isolated",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 218,
+     "nome": "ComplexDifferentiability.zero_factorization",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 226,
+     "nome": "ComplexDifferentiability.maximum_modulus",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 237,
+     "nome": "ComplexDifferentiability.open_mapping",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ComplexDifferentiability.lean",
+     "linha": 244,
+     "nome": "ComplexDifferentiability.liouville",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 51,
+     "nome": "DerivativesTheory.differentiable_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 56,
+     "nome": "DerivativesTheory.deriv_const'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 62,
+     "nome": "DerivativesTheory.deriv_id'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 66,
+     "nome": "DerivativesTheory.deriv_add'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 72,
+     "nome": "DerivativesTheory.deriv_sub'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 78,
+     "nome": "DerivativesTheory.deriv_const_smul'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 84,
+     "nome": "DerivativesTheory.deriv_mul'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 90,
+     "nome": "DerivativesTheory.deriv_div'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 97,
+     "nome": "DerivativesTheory.deriv_pow'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 102,
+     "nome": "DerivativesTheory.deriv_comp'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 110,
+     "nome": "DerivativesTheory.HasDerivAt_comp'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 116,
+     "nome": "DerivativesTheory.deriv_inverse'",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 126,
+     "nome": "DerivativesTheory.deriv_exp'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 130,
+     "nome": "DerivativesTheory.deriv_log'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 135,
+     "nome": "DerivativesTheory.deriv_sin'",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 138: unknown constant 'Real.deriv_sin'",
+     "coluna": 8,
+     "trecho": "  exact ⟦R⟧eal.deriv_sin x"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 139,
+     "nome": "DerivativesTheory.deriv_cos'",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 142: unknown constant 'Real.deriv_cos'",
+     "coluna": 8,
+     "trecho": "  exact ⟦R⟧eal.deriv_cos x"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 157,
+     "nome": "DerivativesTheory.differentiable_iff_left_right",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 172,
+     "nome": "DerivativesTheory.schwarz_theorem",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 186,
+     "nome": "DerivativesTheory.directional_deriv_eq_gradient",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 201,
+     "nome": "DerivativesTheory.gradient_steepest_ascent",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 217,
+     "nome": "DerivativesTheory.leibniz_rule",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 225,
+     "nome": "DerivativesTheory.lhopital_zero",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 236,
+     "nome": "DerivativesTheory.lhopital_infty",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 255,
+     "nome": "DerivativesTheory.convex_has_subderivative",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Derivatives.lean",
+     "linha": 261,
+     "nome": "DerivativesTheory.implicit_deriv",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/DifferentiableManifolds.lean",
+     "linha": 78,
+     "nome": "DifferentiableManifolds.smooth_comp",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/DifferentiableManifolds.lean",
+     "linha": 101,
+     "nome": "DifferentiableManifolds.tangent_space_dim",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 105: failed to synthesize AddCommMonoid (TangentSpace M n AM p) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 4,
+     "trecho": "    ⟦M⟧odule.finrank ℝ (TangentSpace"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/DifferentiableManifolds.lean",
+     "linha": 133,
+     "nome": "DifferentiableManifolds.lie_bracket_antisymm",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 137: failed to synthesize Neg (VectorField M n AM) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 24,
+     "trecho": "    lieBracket AM X Y = ⟦-⟧lieBracket AM Y X := by"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/DifferentiableManifolds.lean",
+     "linha": 139,
+     "nome": "DifferentiableManifolds.jacobi_identity",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 143: failed to synthesize HAdd (VectorField M n AM) (VectorField M n AM) ?m.12246 Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 4,
+     "trecho": "    ⟦l⟧ieBracket AM X (lieBracket AM"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/DifferentiableManifolds.lean",
+     "linha": 172,
+     "nome": "DifferentiableManifolds.d_squared_zero",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 176: failed to synthesize OfNat ((p : M) → DifferentialFormAt M n (k + 1 + 1) AM p) 0 numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is (p : M) → DifferentialFormAt M n (k + 1 + 1) AM p ",
+     "coluna": 54,
+     "trecho": "M (exteriorDerivative AM ω) = ⟦0⟧ := by"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/DifferentiableManifolds.lean",
+     "linha": 178,
+     "nome": "DifferentiableManifolds.stokes",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 192: expected token",
+     "coluna": 5,
+     "trecho": "    (⟦∂⟧Ω : Set M) -- Boundary"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 44,
+     "nome": "HigherDerivativesTheory.iteratedDerivative_eq_nthDeriv",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 64,
+     "nome": "HigherDerivativesTheory.smooth_add",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 69,
+     "nome": "HigherDerivativesTheory.smooth_mul",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 73,
+     "nome": "HigherDerivativesTheory.smooth_const",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 76,
+     "nome": "HigherDerivativesTheory.smooth_id",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 79,
+     "nome": "HigherDerivativesTheory.smooth_comp",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 90,
+     "nome": "HigherDerivativesTheory.Ck_succ_imp_Ck",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 95,
+     "nome": "HigherDerivativesTheory.smooth_imp_Ck",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 107,
+     "nome": "HigherDerivativesTheory.taylor_lagrange",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 115,
+     "nome": "HigherDerivativesTheory.taylor_integral",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 122,
+     "nome": "HigherDerivativesTheory.taylor_peano",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 138,
+     "nome": "HigherDerivativesTheory.taylor_multivariate",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 154,
+     "nome": "HigherDerivativesTheory.faa_di_bruno",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 174,
+     "nome": "HigherDerivativesTheory.analytic_is_smooth",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 179,
+     "nome": "HigherDerivativesTheory.smooth_not_analytic_example",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 190,
+     "nome": "HigherDerivativesTheory.smoothBump_smooth",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 194,
+     "nome": "HigherDerivativesTheory.smoothBump_compactSupport",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 210,
+     "nome": "HigherDerivativesTheory.exists_smooth_partition_of_unity",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 215: failed to synthesize TopologicalSpace M Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 10,
+     "trecho": "    ∃ P : ⟦S⟧moothPartitionOfUnity 𝒰, True"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 224,
+     "nome": "HigherDerivativesTheory.whitney_extension",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 229: omega could not prove the goal: a possible counterexample may satisfy the constraints b ≥ 0 a ≥ 0 a - b ≥ 1 where a := ↑k b := ↑n",
+     "coluna": 69,
+     "trecho": "ive k f x = J.values x ⟨k, by ⟦o⟧mega⟩ := by"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 231,
+     "nome": "HigherDerivativesTheory.borel_theorem",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/HigherDerivatives.lean",
+     "linha": 250,
+     "nome": "HigherDerivativesTheory.zygmund_between_lip",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 30,
+     "nome": "ImplicitFunctionTheory.implicit_function_2d",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 44,
+     "nome": "ImplicitFunctionTheory.implicit_function_deriv",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 53,
+     "nome": "ImplicitFunctionTheory.implicit_function_general",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 64: invalid field notation, function 'LinearMap.range' does not have argument with type (LinearMap ...) that can be used, it must be explicit or implicit with a unique name",
+     "coluna": 11,
+     "trecho": "    (hDy : ⟦(⟧fderiv ℝ (fun y => Φ (x₀, y))"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 71,
+     "nome": "ImplicitFunctionTheory.level_set_graph",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 83,
+     "nome": "ImplicitFunctionTheory.regular_level_set_submanifold",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 93,
+     "nome": "ImplicitFunctionTheory.lagrange_multiplier",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 105,
+     "nome": "ImplicitFunctionTheory.lagrange_multiplier_multiple",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 117,
+     "nome": "ImplicitFunctionTheory.second_order_max_condition",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 130,
+     "nome": "ImplicitFunctionTheory.kkt_conditions",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/ImplicitFunction.lean",
+     "linha": 147,
+     "nome": "ImplicitFunctionTheory.envelope_theorem",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 152: function expected at uncurry term has type ?m.27550",
+     "coluna": 24,
+     "trecho": "    (hf : ContDiff ℝ 2 (⟦u⟧ncurry f))"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 32,
+     "nome": "InverseFunctionTheory.inverse_function_1d",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 46,
+     "nome": "InverseFunctionTheory.deriv_inverse",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 55,
+     "nome": "InverseFunctionTheory.inverse_function_banach",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 64: invalid field notation, function 'LinearMap.range' does not have argument with type (LinearMap ...) that can be used, it must be explicit or implicit with a unique name",
+     "coluna": 11,
+     "trecho": "    (hf' : ⟦(⟧fderiv ℝ f a).range = ⊤)"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 72,
+     "nome": "InverseFunctionTheory.inverse_smooth",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 79: invalid field notation, function 'LinearMap.range' does not have argument with type (LinearMap ...) that can be used, it must be explicit or implicit with a unique name",
+     "coluna": 11,
+     "trecho": "    (hf' : ⟦(⟧fderiv ℝ f a).range = ⊤)"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 104,
+     "nome": "InverseFunctionTheory.local_diffeo_of_invertible_deriv",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 113,
+     "nome": "InverseFunctionTheory.global_inverse",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 124: invalid field notation, function 'LinearMap.range' does not have argument with type (LinearMap ...) that can be used, it must be explicit or implicit with a unique name",
+     "coluna": 19,
+     "trecho": "    (hderiv : ∀ x, ⟦(⟧fderiv ℝ f x).range = ⊤ ∧ (fd"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 127,
+     "nome": "InverseFunctionTheory.hadamard_global_inverse",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 135,
+     "nome": "InverseFunctionTheory.constant_rank",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 170,
+     "nome": "InverseFunctionTheory.submersion_has_section",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 181,
+     "nome": "InverseFunctionTheory.immersion_locally_injective",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/InverseFunction.lean",
+     "linha": 191,
+     "nome": "InverseFunctionTheory.ode_flow_exists",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 45,
+     "nome": "JacobiansTheory.jacobian_entry",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 50: failed to synthesize RCLike ℕ Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 56,
+     "trecho": " = deriv (fun t => f (x + t • ⟦E⟧uclideanSpace.single j 1) i) "
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 58,
+     "nome": "JacobiansTheory.jacobian_comp",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 70,
+     "nome": "JacobiansTheory.jacobian_det_comp",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 79,
+     "nome": "JacobiansTheory.change_of_variables",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 92,
+     "nome": "JacobiansTheory.polar_jacobian",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 98,
+     "nome": "JacobiansTheory.spherical_jacobian",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 106,
+     "nome": "JacobiansTheory.inverse_function_jacobian",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 121,
+     "nome": "JacobiansTheory.jacobian_inverse",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 140,
+     "nome": "JacobiansTheory.hessian_entry",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 146: failed to synthesize RCLike ℕ Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 47,
+     "trecho": "=> deriv (fun s => f (x + s • ⟦E⟧uclideanSpace.single j 1 +"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 149,
+     "nome": "JacobiansTheory.hessian_symmetric",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 165,
+     "nome": "JacobiansTheory.second_deriv_test_min'",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 175,
+     "nome": "JacobiansTheory.second_deriv_test_max'",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 182: invalid field 'NegDef', the environment does not contain 'Matrix.NegDef' hessianMatrix f x has type Matrix (Fin n) (Fin n) ℝ",
+     "coluna": 12,
+     "trecho": "    (hneg : ⟦(⟧hessianMatrix f x).NegDef) :"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 209,
+     "nome": "JacobiansTheory.morse_lemma",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 222: application type mismatch φ x i argument i has type Fin k : Type but is expected to have type Fin n : Type",
+     "coluna": 45,
+     "trecho": "f x = f p - ∑ i : Fin k, (φ x ⟦i⟧)^2 + ∑ i : Fin (n - k), (φ x"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 232,
+     "nome": "JacobiansTheory.divergence_theorem",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/Jacobians.lean",
+     "linha": 250,
+     "nome": "JacobiansTheory.curl_antisymm",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [JacobiansTheory.curl]; done) | (simp_all [JacobiansTheory.curl]; done) | (unfold JacobiansTheory.curl; decide; done) | (unfold JacobiansTheory.curl; rfl; done) | (simp [JacobiansTheory.curl]; omega; done) | (intros; simp only [JacobiansTheory.curl]; omega; done) | (intros; simp_all [JacobiansTheory.curl]; done) | (intro x; cases x <;> simp [JacobiansTheory.curl]; done) | (constructor <;> simp [JacobiansTheory.curl]; done) | (norm_num [JacobiansTheory.curl]; done) | (intros; norm_num [JacobiansTheory.curl] at *; done) | (simp [JacobiansTheory.curl]; ring; done) | (unfold JacobiansTheory.curl; ring; done) | (simp [JacobiansTheory.curl]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 26,
+     "nome": "MeanValueTheorems.mean_value",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 35,
+     "nome": "MeanValueTheorems.mvt_geometric",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 47,
+     "nome": "MeanValueTheorems.cauchy_mean_value",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 60,
+     "nome": "MeanValueTheorems.mean_value_inequality",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 77,
+     "nome": "MeanValueTheorems.mean_value_bounds",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 91,
+     "nome": "MeanValueTheorems.mean_value_vector",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 102,
+     "nome": "MeanValueTheorems.mean_value_path",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 113,
+     "nome": "MeanValueTheorems.integral_mean_value",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 121,
+     "nome": "MeanValueTheorems.integral_second_mean_value",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 130,
+     "nome": "MeanValueTheorems.flett_mvt",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 139,
+     "nome": "MeanValueTheorems.pompeiu_mvt",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 145,
+     "nome": "MeanValueTheorems.deriv_zero_const",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 164,
+     "nome": "MeanValueTheorems.deriv_eq_const_diff",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/MeanValueTheorem.lean",
+     "linha": 172,
+     "nome": "MeanValueTheorems.bernstein_polynomial",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 176: expected no space before",
+     "coluna": 61,
+     "trecho": "|.eval x| ≤ p.natDegree * ‖p‖ ⟦:⟧= by"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 45,
+     "nome": "RealDifferentiability.rolle",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 55,
+     "nome": "RealDifferentiability.rolle_sign",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 64: invalid field 'hasDerivAt', the environment does not contain 'DifferentiableWithinAt.hasDerivAt' hfd c hc has type DifferentiableWithinAt ℝ f (Ioo a b) c",
+     "coluna": 8,
+     "trecho": "  exact ⟦(⟧hfd c hc).hasDerivAt (Ioo_mem"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 65,
+     "nome": "RealDifferentiability.mean_value_theorem",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 74,
+     "nome": "RealDifferentiability.cauchy_mean_value",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 114,
+     "nome": "RealDifferentiability.nonneg_deriv_mono",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 123: application type mismatch monotoneOn_of_deriv_nonneg (convex_Icc a b) hfc (DifferentiableOn.continuousOn hfd) argument DifferentiableOn.continuousOn hfd has type ContinuousOn f (Ioo a b) : Prop but is expected to have type DifferentiableOn ",
+     "coluna": 56,
+     "trecho": "v_nonneg (convex_Icc a b) hfc ⟦h⟧fd.continuousOn hf'"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 124,
+     "nome": "RealDifferentiability.pos_deriv_strict_mono",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 131: application type mismatch strictMonoOn_of_deriv_pos (convex_Icc a b) hfc hfd argument hfd has type DifferentiableOn ℝ f (Ioo a b) : Prop but is expected to have type ∀ x ∈ interior (Icc a b), 0 < deriv f x : Prop",
+     "coluna": 55,
+     "trecho": "eriv_pos (convex_Icc a b) hfc ⟦h⟧fd hf'"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 132,
+     "nome": "RealDifferentiability.nonpos_deriv_anti",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 139: application type mismatch antitoneOn_of_deriv_nonpos (convex_Icc a b) hfc (DifferentiableOn.continuousOn hfd) argument DifferentiableOn.continuousOn hfd has type ContinuousOn f (Ioo a b) : Prop but is expected to have type DifferentiableOn ",
+     "coluna": 56,
+     "trecho": "v_nonpos (convex_Icc a b) hfc ⟦h⟧fd.continuousOn hf'"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 140,
+     "nome": "RealDifferentiability.neg_deriv_strict_anti",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 147: application type mismatch strictAntiOn_of_deriv_neg (convex_Icc a b) hfc hfd argument hfd has type DifferentiableOn ℝ f (Ioo a b) : Prop but is expected to have type ∀ x ∈ interior (Icc a b), deriv f x < 0 : Prop",
+     "coluna": 55,
+     "trecho": "eriv_neg (convex_Icc a b) hfc ⟦h⟧fd hf'"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 148,
+     "nome": "RealDifferentiability.convex_deriv_mono",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 170: invalid field notation, type is not of the form (C ...) where C is a constant hconv has type y < y → (f y - f x) / (y - x) ≤ (f y - f y) / (y - y)",
+     "coluna": 12,
+     "trecho": "      exact ⟦h⟧conv.1"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 176,
+     "nome": "RealDifferentiability.nonneg_second_deriv_convex",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 189: invalid projection, the expression hx is a proposition and has type x ∈ interior (Icc a b) but the projected value is not, it has type Set ℝ",
+     "coluna": 71,
+     "trecho": "ifferentiableAt (Icc_mem_nhds ⟦h⟧x.1 hx.2)"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 196,
+     "nome": "RealDifferentiability.pos_second_deriv_strict_convex",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 209: invalid projection, the expression hx is a proposition and has type x ∈ interior (Icc a b) but the projected value is not, it has type Set ℝ",
+     "coluna": 71,
+     "trecho": "ifferentiableAt (Icc_mem_nhds ⟦h⟧x.1 hx.2)"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 221,
+     "nome": "RealDifferentiability.local_extremum_critical",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 227: function expected at IsLocalMax.deriv_eq_zero hmax term has type deriv f x = 0",
+     "coluna": 13,
+     "trecho": "  exact ⟨hf, ⟦h⟧max.deriv_eq_zero hf⟩"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 228,
+     "nome": "RealDifferentiability.local_min_critical",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 234: function expected at IsLocalMin.deriv_eq_zero hmin term has type deriv f x = 0",
+     "coluna": 13,
+     "trecho": "  exact ⟨hf, ⟦h⟧min.deriv_eq_zero hf⟩"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 235,
+     "nome": "RealDifferentiability.first_deriv_test_max",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 247,
+     "nome": "RealDifferentiability.first_deriv_test_min",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 257,
+     "nome": "RealDifferentiability.second_deriv_test_max",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 288,
+     "nome": "RealDifferentiability.second_deriv_test_min",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 317,
+     "nome": "RealDifferentiability.darboux",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 337,
+     "nome": "RealDifferentiability.deriv_no_jump",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 345,
+     "nome": "RealDifferentiability.local_inverse_exists",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 356,
+     "nome": "RealDifferentiability.deriv_inverse_at",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 372,
+     "nome": "RealDifferentiability.inflection_second_deriv_zero",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 379,
+     "nome": "RealDifferentiability.bounded_deriv_lipschitz",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/RealDifferentiability.lean",
+     "linha": 389,
+     "nome": "RealDifferentiability.lipschitz_const_eq_sup_deriv",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 46,
+     "nome": "TaylorSeriesTheory.taylor_poly_approx",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 52,
+     "nome": "TaylorSeriesTheory.taylor_error_bound",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 70,
+     "nome": "TaylorSeriesTheory.eq_taylor_series",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 82,
+     "nome": "TaylorSeriesTheory.hadamard_formula",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 143,
+     "nome": "TaylorSeriesTheory.converges_inside_radius",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 156,
+     "nome": "TaylorSeriesTheory.diverges_outside_radius",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 174,
+     "nome": "TaylorSeriesTheory.analytic_smooth",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 179,
+     "nome": "TaylorSeriesTheory.analytic_add",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 185,
+     "nome": "TaylorSeriesTheory.analytic_mul",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 196,
+     "nome": "TaylorSeriesTheory.cauchy_product_theorem",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 214,
+     "nome": "TaylorSeriesTheory.taylor_exp",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 220: function expected at Real.exp_eq_exp_ℝ term has type Real.exp = NormedSpace.exp ℝ",
+     "coluna": 8,
+     "trecho": "  exact ⟦R⟧eal.exp_eq_exp_ℝ x ▸ exp_eq_s"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 221,
+     "nome": "TaylorSeriesTheory.taylor_sin",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 226,
+     "nome": "TaylorSeriesTheory.taylor_cos",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 231,
+     "nome": "TaylorSeriesTheory.taylor_log",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 236,
+     "nome": "TaylorSeriesTheory.taylor_arctan",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 241,
+     "nome": "TaylorSeriesTheory.binomial_series",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 252,
+     "nome": "TaylorSeriesTheory.maclaurin_exp",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 254: failed to synthesize HDiv ℕ ℕ ℝ Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 60,
+     "trecho": "rinSeries Real.exp = fun n => ⟦1⟧ / n.factorial := by"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 256,
+     "nome": "TaylorSeriesTheory.maclaurin_sin",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 260: failed to synthesize HDiv ℤ ℕ ℝ Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 24,
+     "trecho": "      if n % 2 = 1 then ⟦(⟧-1)^(n/2) / n.factorial else "
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 262,
+     "nome": "TaylorSeriesTheory.taylor_cexp",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 268: function expected at Complex.exp_eq_exp_ℂ term has type Complex.exp = NormedSpace.exp ℂ",
+     "coluna": 8,
+     "trecho": "  exact ⟦C⟧omplex.exp_eq_exp_ℂ z ▸ exp_e"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 269,
+     "nome": "TaylorSeriesTheory.euler_formula",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 281,
+     "nome": "TaylorSeriesTheory.stirling_asymptotic",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 286: failed to synthesize Top ℝ Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 8,
+     "trecho": "      c ⟦⊤⟧ 10 := by"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Calculus/TaylorSeries.lean",
+     "linha": 301,
+     "nome": "TaylorSeriesTheory.borel_sum_analytic",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 47,
+     "nome": "HilbertSpaces.cauchy_schwarz",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 84,
+     "nome": "HilbertSpaces.parallelogram_law",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 118,
+     "nome": "HilbertSpaces.pythagorean",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 120: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 33,
+     "trecho": "orem pythagorean {E : Type*} [⟦I⟧nnerProductSpace ℝ E] (x y : "
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 128,
+     "nome": "HilbertSpaces.orthogonalComplement_closed",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 130: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 49,
+     "trecho": "omplement_closed {E : Type*} [⟦I⟧nnerProductSpace ℝ E] (S : Se"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 149,
+     "nome": "HilbertSpaces.exists_closest_point",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 153: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 42,
+     "trecho": "ts_closest_point {E : Type*} [⟦I⟧nnerProductSpace ℝ E] [Comple"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 211,
+     "nome": "HilbertSpaces.orthogonal_decomposition",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 213: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 46,
+     "trecho": "al_decomposition {E : Type*} [⟦I⟧nnerProductSpace ℝ E] [Comple"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 242,
+     "nome": "HilbertSpaces.bessel_inequality",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 244: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 39,
+     "trecho": "essel_inequality {E : Type*} [⟦I⟧nnerProductSpace ℝ E]"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 279,
+     "nome": "HilbertSpaces.parseval_identity",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 281: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 39,
+     "trecho": "arseval_identity {E : Type*} [⟦I⟧nnerProductSpace ℝ E] [Comple"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 285,
+     "nome": "HilbertSpaces.riesz_representation",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 289: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 42,
+     "trecho": "z_representation {E : Type*} [⟦I⟧nnerProductSpace ℝ E] [Comple"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 293,
+     "nome": "HilbertSpaces.riesz_norm",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 295: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 32,
+     "trecho": "eorem riesz_norm {E : Type*} [⟦I⟧nnerProductSpace ℝ E] [Comple"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 307,
+     "nome": "HilbertSpaces.adjoint_property",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 309: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 40,
+     "trecho": "joint_property {E F : Type*} [⟦I⟧nnerProductSpace ℝ E] [InnerP"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/FunctionalAnalysis/HilbertSpaces.lean",
+     "linha": 327,
+     "nome": "HilbertSpaces.spectral_theorem_compact",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 329: failed to synthesize SeminormedAddCommGroup E Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 46,
+     "trecho": "_theorem_compact {E : Type*} [⟦I⟧nnerProductSpace ℝ E] [Comple"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 53,
+     "nome": "Integrals.integral_add",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 59,
+     "nome": "Integrals.integral_smul",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 65,
+     "nome": "Integrals.integral_mono",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 72,
+     "nome": "Integrals.monotone_convergence",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 81,
+     "nome": "Integrals.dominated_convergence",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 91,
+     "nome": "Integrals.fatou",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 97,
+     "nome": "Integrals.riemann_to_lebesgue",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 104: invalid field 'integrable', the environment does not contain 'IntervalIntegrable.integrable' hf has type IntervalIntegrable f volume a b",
+     "coluna": 8,
+     "trecho": "  exact ⟦h⟧f.integrable"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 105,
+     "nome": "Integrals.riemann_lebesgue_eq",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 111,
+     "nome": "Integrals.change_of_variables",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/Integrals.lean",
+     "linha": 122,
+     "nome": "Integrals.bochner_norm_integral_le",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 39,
+     "nome": "SigmaAlgebras.empty_measurable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 45,
+     "nome": "SigmaAlgebras.countable_inter_measurable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 55,
+     "nome": "SigmaAlgebras.finite_union_measurable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 99,
+     "nome": "SigmaAlgebras.generator_subset",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 107,
+     "nome": "SigmaAlgebras.generated_smallest",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 121,
+     "nome": "SigmaAlgebras.open_measurable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 126,
+     "nome": "SigmaAlgebras.closed_measurable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 132,
+     "nome": "SigmaAlgebras.continuous_measurable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 156,
+     "nome": "SigmaAlgebras.rectangle_measurable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 173,
+     "nome": "SigmaAlgebras.sigma_is_dynkin",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 174: type of theorem 'SigmaAlgebras.sigma_is_dynkin' is not a proposition {Ω : Type u_1} → SigmaAlgebra' Ω → DynkinSystem Ω",
+     "coluna": 0,
+     "trecho": "⟦/⟧-- Every σ-algebra is a Dynki"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 191,
+     "nome": "SigmaAlgebras.dynkin_pi_lambda",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/MeasureTheory/SigmaAlgebras.lean",
+     "linha": 216,
+     "nome": "SigmaAlgebras.monotone_class",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 37,
+     "nome": "BaireCategoryTheory.nowhere_dense_iff_compl_dense",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 50: function expected at hcontra term has type U ∩ (closure S)ᶜ = ∅",
+     "coluna": 12,
+     "trecho": "      exact ⟦h⟧contra ⟨hx, hxnot⟩"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 65,
+     "nome": "BaireCategoryTheory.nowhere_dense_union",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 72,
+     "nome": "BaireCategoryTheory.nowhere_dense_subset",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 93,
+     "nome": "BaireCategoryTheory.meager_countable_union",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice"
+     ],
+     "erro": "linha 122: unknown constant 'Nat.mkpair'",
+     "coluna": 8,
+     "trecho": "    use ⟦N⟧at.mkpair n m"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 125,
+     "nome": "BaireCategoryTheory.nowhere_dense_is_meager",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 144,
+     "nome": "BaireCategoryTheory.baire_iff_not_meager",
+     "status": "aberto-sorry",
+     "axioms": [
+      "sorryAx"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 149,
+     "nome": "BaireCategoryTheory.complete_metric_is_baire",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 156,
+     "nome": "BaireCategoryTheory.locally_compact_hausdorff_is_baire",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 162,
+     "nome": "BaireCategoryTheory.baire_category_theorem",
+     "status": "fechado",
+     "axioms": []
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 168,
+     "nome": "BaireCategoryTheory.dense_Gδ_not_meager",
+     "status": "aberto-sorry",
+     "axioms": [
+      "sorryAx"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 181,
+     "nome": "BaireCategoryTheory.residual_is_comeager",
+     "status": "aberto-sorry",
+     "axioms": [
+      "sorryAx"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 186,
+     "nome": "BaireCategoryTheory.residual_countable_inter",
+     "status": "aberto-sorry",
+     "axioms": [
+      "sorryAx"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 199,
+     "nome": "BaireCategoryTheory.generic_dense_in_baire",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 206,
+     "nome": "BaireCategoryTheory.uniform_boundedness",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 217: unknown constant 'NormedAddGroupHom.equicontinuous_of_pointwiseBounded'",
+     "coluna": 8,
+     "trecho": "  exact ⟦N⟧ormedAddGroupHom.equicontinuo"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 219,
+     "nome": "BaireCategoryTheory.exists_continuous_nowhere_differentiable",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 232,
+     "nome": "BaireCategoryTheory.generic_continuous_nowhere_diff",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 236: failed to synthesize AddCommGroup ↑(Icc 0 1) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 26,
+     "trecho": "      ∀ x ∈ Set.Ioo 0 1, ¬⟦D⟧ifferentiableAt ℝ f x) := by"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 238,
+     "nome": "BaireCategoryTheory.irrationals_comeager",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 264,
+     "nome": "BaireCategoryTheory.countable_non_condensation",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 277,
+     "nome": "BaireCategoryTheory.perfect_uncountable",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/BaireCategory.lean",
+     "linha": 283,
+     "nome": "BaireCategoryTheory.cantor_bendixson",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 57,
+     "nome": "Compactness.compact_iff_seq_compact",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 68,
+     "nome": "Compactness.seq_compact_implies_limit_point_compact",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 76,
+     "nome": "Compactness.compact_of_hausdorff_is_closed",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 83,
+     "nome": "Compactness.closed_subset_compact",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 89,
+     "nome": "Compactness.finite_union_compact",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 95,
+     "nome": "Compactness.inter_compact_closed",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 107,
+     "nome": "Compactness.heine_borel_real",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 115: unknown identifier 'isCompact_of_isClosed_isBounded'",
+     "coluna": 10,
+     "trecho": "    exact ⟦i⟧sCompact_of_isClosed_isBounde",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 116,
+     "nome": "Compactness.continuous_image_compact",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 124,
+     "nome": "Compactness.continuous_on_compact_bounded",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 130,
+     "nome": "Compactness.continuous_attains_max",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 136,
+     "nome": "Compactness.continuous_attains_min",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 142,
+     "nome": "Compactness.compact_uniform_continuous",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 149: invalid field 'uniformContinuousOn_of_continuous', the environment does not contain 'IsCompact.uniformContinuousOn_of_continuous' hK has type IsCompact K",
+     "coluna": 8,
+     "trecho": "  exact ⟦h⟧K.uniformContinuousOn_of_cont",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 150,
+     "nome": "Compactness.tychonoff",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 157: type mismatch isCompact_univ_pi fun i => hK i has type IsCompact (univ.pi fun i => univ) : Prop but is expected to have type IsCompact univ : Prop",
+     "coluna": 2,
+     "trecho": "  ⟦e⟧xact isCompact_univ_pi (fun i",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 158,
+     "nome": "Compactness.product_compact",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 170,
+     "nome": "Compactness.locally_compact_hausdorff_regular",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 181,
+     "nome": "Compactness.one_point_compact",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 184: failed to synthesize TopologicalSpace (OnePointCompactification α) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 4,
+     "trecho": "    ⟦I⟧sCompact (Set.univ : Set (One",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 186,
+     "nome": "Compactness.stone_cech_exists",
+     "status": "nao_alcancado",
+     "axioms": [],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 188: invalid binder annotation, type is not a class instance ?m.3850 use the command `set_option checkBinderAnnotations false` to disable the check",
+     "coluna": 60,
+     "trecho": " Type*} [TopologicalSpace α] [⟦T⟧3₅Space α] :",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 192,
+     "nome": "Compactness.lebesgue_number_lemma",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 200: invalid field 'exists_forall_ball_subset_sUnion', the environment does not contain 'IsCompact.exists_forall_ball_subset_sUnion' hK has type IsCompact K",
+     "coluna": 8,
+     "trecho": "  exact ⟦h⟧K.exists_forall_ball_subset_s",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 201,
+     "nome": "Compactness.bolzano_weierstrass",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 208: unknown identifier 'isCompact_of_isClosed_isBounded'",
+     "coluna": 20,
+     "trecho": "  obtain ⟨L, hL⟩ := ⟦i⟧sCompact_of_isClosed_isBounde",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 218,
+     "nome": "Compactness.relatively_compact_bounded",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Compactness.lean",
+     "linha": 230,
+     "nome": "Compactness.compact_is_countably_compact",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 52,
+     "nome": "Connectedness.connected_iff_clopen",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 82,
+     "nome": "Connectedness.connected_ivt",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 95,
+     "nome": "Connectedness.connectedComponent_isConnected",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 104,
+     "nome": "Connectedness.connectedComponent_maximal",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 114,
+     "nome": "Connectedness.same_component_iff",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 147,
+     "nome": "Connectedness.path_connected_is_connected",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 175,
+     "nome": "Connectedness.pathComponent_isPathConnected",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 191,
+     "nome": "Connectedness.pathComponent_subset_connectedComponent",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 216,
+     "nome": "Connectedness.loc_path_conn_imp_loc_conn",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 243,
+     "nome": "Connectedness.continuous_image_connected",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 251,
+     "nome": "Connectedness.continuous_image_path_connected",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 257,
+     "nome": "Connectedness.ivt_connected",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 268,
+     "nome": "Connectedness.ivt_interval",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 275,
+     "nome": "Connectedness.interval_connected",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 281,
+     "nome": "Connectedness.convex_path_connected",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Connectedness.lean",
+     "linha": 311,
+     "nome": "Connectedness.zero_dim_is_totally_disc",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 48,
+     "nome": "ContinuityTheory.continuous_iff_preimage_open",
+     "status": "fechado",
+     "axioms": []
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 54,
+     "nome": "ContinuityTheory.continuous_iff_preimage_closed",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 67,
+     "nome": "ContinuityTheory.continuous_iff_seq_continuous",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 90,
+     "nome": "ContinuityTheory.epsilon_delta_iff_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 115,
+     "nome": "ContinuityTheory.uniform_continuous_is_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 121,
+     "nome": "ContinuityTheory.continuous_on_compact_uniform",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 135,
+     "nome": "ContinuityTheory.lipschitz_uniformly_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 142,
+     "nome": "ContinuityTheory.lipschitz_comp",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 164,
+     "nome": "ContinuityTheory.lipschitz_is_holder_one",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 175: unknown identifier 'rpow_one'",
+     "coluna": 15,
+     "trecho": "    simp only [⟦r⟧pow_one]"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 177,
+     "nome": "ContinuityTheory.holder_is_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 208,
+     "nome": "ContinuityTheory.continuous_iff_semicontinuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 214,
+     "nome": "ContinuityTheory.continuous_comp'",
+     "status": "fechado",
+     "axioms": []
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 223,
+     "nome": "ContinuityTheory.continuousAt_comp'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 249,
+     "nome": "ContinuityTheory.continuous_add",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 258,
+     "nome": "ContinuityTheory.continuous_mul",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 265,
+     "nome": "ContinuityTheory.continuous_smul'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 273,
+     "nome": "ContinuityTheory.tietze_extension",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Continuity.lean",
+     "linha": 282,
+     "nome": "ContinuityTheory.linear_continuous_iff_bounded",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 294: invalid field 'bound_of_continuous', the environment does not contain 'LinearMap.bound_of_continuous' f has type V →ₗ[K] W",
+     "coluna": 10,
+     "trecho": "    exact ⟦f⟧.bound_of_continuous hf"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 81,
+     "nome": "HomeomorphismsTheory.homeomorphic_refl",
+     "status": "fechado",
+     "axioms": []
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 85,
+     "nome": "HomeomorphismsTheory.homeomorphic_symm",
+     "status": "fechado",
+     "axioms": []
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 90,
+     "nome": "HomeomorphismsTheory.homeomorphic_trans",
+     "status": "fechado",
+     "axioms": [
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 104,
+     "nome": "HomeomorphismsTheory.compact_invariant",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 112,
+     "nome": "HomeomorphismsTheory.connected_invariant",
+     "status": "erro",
+     "axioms": [
+      "sorryAx"
+     ],
+     "erro": "linha 116: invalid field 'connectedSpace', the environment does not contain 'Homeomorph.connectedSpace' f has type α ≃ₜ β",
+     "coluna": 8,
+     "trecho": "  exact ⟦f⟧.connectedSpace"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 117,
+     "nome": "HomeomorphismsTheory.t2_invariant",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 122,
+     "nome": "HomeomorphismsTheory.interval_homeo_real",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 128,
+     "nome": "HomeomorphismsTheory.punctured_plane_homeo_cylinder",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 183,
+     "nome": "HomeomorphismsTheory.embedding_homeo_range",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 196,
+     "nome": "HomeomorphismsTheory.open_surjection_quotient",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 203,
+     "nome": "HomeomorphismsTheory.closed_surjection_quotient",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 209: invalid field 'quotientMap', the environment does not contain 'IsClosedMap.quotientMap' hclosed has type IsClosedMap f",
+     "coluna": 8,
+     "trecho": "  exact ⟦h⟧closed.quotientMap hf hsurj"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 220,
+     "nome": "HomeomorphismsTheory.covering_is_local_homeo",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 227,
+     "nome": "HomeomorphismsTheory.invariance_of_domain",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 236,
+     "nome": "HomeomorphismsTheory.classification_1_manifolds",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 242: application type mismatch IsOpen U ∧ U argument U has type Set M : Type u_1 but is expected to have type Prop : Type",
+     "coluna": 50,
+     "trecho": "U : Set M, x ∈ U ∧ IsOpen U ∧ ⟦U⟧ ≃ₜ Set.Ioo (0 : ℝ) 1) :"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 273,
+     "nome": "HomeomorphismsTheory.eval_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/Homeomorphisms.lean",
+     "linha": 279,
+     "nome": "HomeomorphismsTheory.exponential_law",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 285: failed to synthesize LocallyCompactSpace X Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 9,
+     "trecho": "  exact ⟨⟦H⟧omeomorph.curry⟩"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/MetricSpaces.lean",
+     "linha": 47,
+     "nome": "MetricSpaces.dist_self",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/MetricSpaces.lean",
+     "linha": 66,
+     "nome": "MetricSpaces.openBall_is_open",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/MetricSpaces.lean",
+     "linha": 86,
+     "nome": "MetricSpaces.limit_unique",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/MetricSpaces.lean",
+     "linha": 111,
+     "nome": "MetricSpaces.convergent_is_Cauchy",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/MetricSpaces.lean",
+     "linha": 140,
+     "nome": "MetricSpaces.bounded_iff_finite_diameter",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/MetricSpaces.lean",
+     "linha": 165,
+     "nome": "MetricSpaces.continuous_comp",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/MetricSpaces.lean",
+     "linha": 190,
+     "nome": "MetricSpaces.isometry_is_lipschitz",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/MetricSpaces.lean",
+     "linha": 267,
+     "nome": "MetricSpaces.totally_bounded_is_bounded",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 282: function expected at hF term has type S = ∅",
+     "coluna": 11,
+     "trecho": "    exact (⟦h⟧F hx).elim"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/NormedSpaces.lean",
+     "linha": 59,
+     "nome": "NormedSpaces.norm_zero",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/NormedSpaces.lean",
+     "linha": 63,
+     "nome": "NormedSpaces.norm_neg",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 68: unknown identifier 'norm_neg_one'",
+     "coluna": 8,
+     "trecho": "  simp [⟦n⟧orm_neg_one]",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/NormedSpaces.lean",
+     "linha": 69,
+     "nome": "NormedSpaces.norm_sub_le",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 74: unsolved goals K : Type u_1 V : Type u_2 inst✝² : NormedField K inst✝¹ : AddCommGroup V inst✝ : Module K V N : NormedSpaceStructure K V v w : V ⊢ N.norm v = N.norm (v - w + w)",
+     "coluna": 44,
+     "trecho": "m v = N.norm ((v - w) + w) := ⟦b⟧y ring_nf",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/NormedSpaces.lean",
+     "linha": 149,
+     "nome": "NormedSpaces.EquivalentNorms.refl",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/NormedSpaces.lean",
+     "linha": 154,
+     "nome": "NormedSpaces.EquivalentNorms.symm",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/NormedSpaces.lean",
+     "linha": 160,
+     "nome": "NormedSpaces.EquivalentNorms.trans",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/NormedSpaces.lean",
+     "linha": 195,
+     "nome": "NormedSpaces.unitBall_convex",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 199: failed to synthesize HSMul ℝ V ?m.34300 Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 6,
+     "trecho": "      ⟦(⟧1 - t) • v + t • w ∈ closedUn",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/NormedSpaces.lean",
+     "linha": 233,
+     "nome": "NormedSpaces.finite_dim_norms_equivalent",
+     "status": "nao_alcancado",
+     "axioms": [],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 239: invalid binder annotation, type is not a class instance ?m.44524 use the command `set_option checkBinderAnnotations false` to disable the check",
+     "coluna": 5,
+     "trecho": "    [⟦F⟧initeDimensional K V]",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/NormedSpaces.lean",
+     "linha": 243,
+     "nome": "NormedSpaces.finite_dim_complete",
+     "status": "nao_alcancado",
+     "axioms": [],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.MetricSpaces"
+     ],
+     "erro": "linha 247: invalid binder annotation, type is not a class instance ?m.45792 use the command `set_option checkBinderAnnotations false` to disable the check",
+     "coluna": 5,
+     "trecho": "    [⟦F⟧initeDimensional K V]",
+     "motivo": "importa Core.Analysis.Topology.MetricSpaces, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 44,
+     "nome": "ProductTopology.productBasis_isBasis",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 54,
+     "nome": "ProductTopology.fst_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 61,
+     "nome": "ProductTopology.snd_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 66,
+     "nome": "ProductTopology.fst_isOpenMap",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 71,
+     "nome": "ProductTopology.snd_isOpenMap",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 75,
+     "nome": "ProductTopology.continuous_prod_iff",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 88,
+     "nome": "ProductTopology.continuous_prod_mk'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 102,
+     "nome": "ProductTopology.pi_proj_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 107,
+     "nome": "ProductTopology.continuous_pi_iff",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 114,
+     "nome": "ProductTopology.tychonoff'",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 122,
+     "nome": "ProductTopology.prod_compact",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 137,
+     "nome": "ProductTopology.box_finer_than_product",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 168,
+     "nome": "ProductTopology.subspace_open_iff",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 179,
+     "nome": "ProductTopology.subtype_val_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 191,
+     "nome": "ProductTopology.quotient_open_iff",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 194: don't know how to synthesize placeholder for argument 't' context: α : Type u_1 β : Type u_2 inst✝ : TopologicalSpace α f : α → β ⊢ TopologicalSpace α when the resulting type of a declaration is explicitly provided, all holes (e.g., `_`) in",
+     "coluna": 44,
+     "trecho": "(TopologicalSpace.coinduced f ⟦_⟧) = fun U => IsOpen (f ⁻¹' U)",
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 196,
+     "nome": "ProductTopology.quotient_map_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 208,
+     "nome": "ProductTopology.sum_inl_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 213,
+     "nome": "ProductTopology.sum_inr_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 217,
+     "nome": "ProductTopology.continuous_sum_iff",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 257,
+     "nome": "ProductTopology.prod_t2",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 264,
+     "nome": "ProductTopology.prod_regular",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 276,
+     "nome": "ProductTopology.countable_prod_metrizable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/ProductTopology.lean",
+     "linha": 283,
+     "nome": "ProductTopology.finite_prod_metric",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 31,
+     "nome": "StoneWeierstrassTheory.weierstrass_approximation",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 49,
+     "nome": "StoneWeierstrassTheory.bernstein_uniform_convergence",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 72,
+     "nome": "StoneWeierstrassTheory.stone_weierstrass_real",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 79,
+     "nome": "StoneWeierstrassTheory.dense_of_separates",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 96,
+     "nome": "StoneWeierstrassTheory.stone_weierstrass_complex",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 103,
+     "nome": "StoneWeierstrassTheory.stone_weierstrass_locally_compact",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 109: unexpected token '('; expected ')'",
+     "coluna": 24,
+     "trecho": "    (A : Subalgebra ℝ C₀⟦(⟧X, ℝ))"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 114,
+     "nome": "StoneWeierstrassTheory.trigonometric_dense",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 121: failed to synthesize CoeT ℂ x (AddCircle (2 * Real.pi)) (deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached Use `set_option synthInstance.maxHeartbeats <num>` to set the limit. Additional diagnostic",
+     "coluna": 49,
+     "trecho": "f x = ∑ i, c i * Complex.exp (⟦k⟧ i * x * Complex.I) } := by"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 132,
+     "nome": "StoneWeierstrassTheory.muntz_szasz",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 136: tactic 'assumption' failed «λ» : ℕ → ℝ «hλ» : ∀ (n : ℕ), 0 ≤ «λ» n f : C(↑(Icc 0 1), ℝ) n : ℕ c : Fin n → ℝ x : ℝ ⊢ x ∈ Icc 0 1",
+     "coluna": 25,
+     "trecho": "              ∀ x, f ⟨x, ⟦‹⟧_›⟩ = ∑ i, c i * x ^ («λ» i) "
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 139,
+     "nome": "StoneWeierstrassTheory.korovkin",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 161,
+     "nome": "StoneWeierstrassTheory.stone_weierstrass_lattice",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 170,
+     "nome": "StoneWeierstrassTheory.moments_determine_distribution",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 177: failed to synthesize NormedAddCommGroup ↑(Icc 0 1) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 18,
+     "trecho": "    (h : ∀ n : ℕ, ⟦∫⟧ x, x ^ n ∂μ = ∫ x, x ^ n ∂ν)"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 191,
+     "nome": "StoneWeierstrassTheory.chebyshev_cos",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 196,
+     "nome": "StoneWeierstrassTheory.chebyshev_best_approx",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 201: failed to synthesize Semiring ↑(Icc (-1) 1) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 35,
+     "trecho": "   ‖f - ⟨fun x => (∑ i, c i * ⟦(⟧chebyshevT i).eval x), sorry⟩"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 204,
+     "nome": "StoneWeierstrassTheory.jackson_theorem",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 212: failed to synthesize HMul (?m.1494968 →+* C(?m.1494966, ?m.1494970)) ℝ ?m.1500202 Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 41,
+     "trecho": "⟨fun x => p.eval x, sorry⟩‖ ≤ ⟦C⟧ * ω (1 / n) := by"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/StoneWeierstrass.lean",
+     "linha": 214,
+     "nome": "StoneWeierstrassTheory.stone_weierstrass_vector",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 61,
+     "nome": "UniformSpacesTheory.uniform_open_iff",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 78,
+     "nome": "UniformSpacesTheory.uniformContinuous_continuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 84,
+     "nome": "UniformSpacesTheory.uniformContinuous_comp",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 102,
+     "nome": "UniformSpacesTheory.convergent_cauchy",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 106: failed to synthesize F.NeBot Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 8,
+     "trecho": "  exact ⟦C⟧auchy.mono (cauchy_nhds) h"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 118,
+     "nome": "UniformSpacesTheory.closed_in_complete_is_complete",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 137,
+     "nome": "UniformSpacesTheory.toCompletion_uniformContinuous",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 140: failed to synthesize UniformSpace (completion' α) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 4,
+     "trecho": "    ⟦U⟧niformContinuous (toCompletio"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 142,
+     "nome": "UniformSpacesTheory.toCompletion_denseRange",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 145: failed to synthesize TopologicalSpace (completion' α) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 4,
+     "trecho": "    ⟦D⟧enseRange (toCompletion : α →"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 147,
+     "nome": "UniformSpacesTheory.completion_complete",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 150: failed to synthesize UniformSpace (completion' α) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 4,
+     "trecho": "    ⟦C⟧ompleteSpace (completion' α) "
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 152,
+     "nome": "UniformSpacesTheory.completion_universal",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 157: failed to synthesize UniformSpace (completion' α) Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "coluna": 30,
+     "trecho": "    ∃! g : completion' α → β, ⟦U⟧niformContinuous g ∧ g ∘ toCo"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 182,
+     "nome": "UniformSpacesTheory.totally_bounded_complete_compact",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 195,
+     "nome": "UniformSpacesTheory.uniform_limit_continuous",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 203: unknown identifier 'eventually_of_forall'",
+     "coluna": 22,
+     "trecho": "  exact h.continuous (⟦e⟧ventually_of_forall hf)"
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 211,
+     "nome": "UniformSpacesTheory.fst_uniformContinuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 217,
+     "nome": "UniformSpacesTheory.snd_uniformContinuous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 228,
+     "nome": "UniformSpacesTheory.metric_uniformity_basis",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 241,
+     "nome": "UniformSpacesTheory.separated_t2",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/Topology/UniformSpaces.lean",
+     "linha": 252,
+     "nome": "UniformSpacesTheory.completelyRegular_uniformizable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/ZetaAdvanced/RH_FullFormal.lean",
+     "linha": 43,
+     "nome": "RH_FullFormal.functional_equation",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/ZetaAdvanced/RH_FullFormal.lean",
+     "linha": 78,
+     "nome": "RH_FullFormal.rh_equiv_xi",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/ZetaAdvanced/RH_FullFormal.lean",
+     "linha": 107,
+     "nome": "RH_FullFormal.infinitely_many_zeros_on_line",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/ZetaAdvanced/RH_FullFormal.lean",
+     "linha": 114,
+     "nome": "RH_FullFormal.selberg_proportion",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/ZetaAdvanced/RH_FullFormal.lean",
+     "linha": 129,
+     "nome": "RH_FullFormal.rh_implies_lindelof",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/ZetaAdvanced/RH_FullFormal.lean",
+     "linha": 135,
+     "nome": "RH_FullFormal.rh_implies_prime_error",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/Core/Analysis/ZetaAdvanced/RH_FullFormal.lean",
+     "linha": 139,
+     "nome": "RH_FullFormal.rh_implies_prime_gaps",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "lean4/MVEI_Refutacoes_Connectedness.lean",
+     "linha": 8,
+     "nome": "MVEI.Refutacoes.interval_connected_falso",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.Connectedness"
+     ]
+    },
+    {
+     "arquivo": "lean4/MVEI_Refutacoes_Connectedness.lean",
+     "linha": 16,
+     "nome": "MVEI.Refutacoes.convex_path_connected_falso",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Topology.Connectedness"
+     ]
+    },
+    {
+     "arquivo": "lean4/MVEI_Refutacoes_Integrals.lean",
+     "linha": 10,
+     "nome": "MVEI.Refutacoes.change_of_variables_falso",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.MeasureTheory.Integrals"
+     ]
+    },
+    {
+     "arquivo": "lean4/MVEI_Refutacoes_RealDifferentiability.lean",
+     "linha": 8,
+     "nome": "MVEI.Refutacoes.darboux_falso",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Core.Analysis.Calculus.RealDifferentiability"
+     ]
+    }
+   ],
+   "preenchimento": [],
+   "summary": {
+    "fechado": 0,
+    "aberto-sorry": 0,
+    "condicional": 0
+   },
+   "hora_commit_mvei": 1793831476
+  }
+ ]
+}

@@ -1,0 +1,1167 @@
+{
+ "generated_at": "2026-11-05T15:19:16+00:00",
+ "standard_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "source_repository": "ShantiDraconis/UMA",
+ "verified_commit": "62b22ffb050a526dcb0d40229ce1077405ea701b",
+ "projects": [
+  {
+   "repo": "UMA",
+   "path": ".formal_foundations/lean",
+   "toolchain": "leanprover/lean4:v4.36.0-rc2",
+   "toolchain_used": "leanprover/lean4:v4.36.0-rc2",
+   "needs_mathlib": true,
+   "build_ok": true,
+   "build_seconds": 2.2,
+   "build_error": "(configuração original) Note: This will be an error in a future version of Lake. | Hint: This warning (or error) can be suppressed with '--allow-empty'. | error: no such file or directory (error code: 2) | error: build failed",
+   "sorry_warnings": 0,
+   "reconstructed": true,
+   "bridges": [],
+   "declared_axioms": [
+    {
+     "name": "Universe00.ZeroOverZero",
+     "module": "Universe00",
+     "statement": "Type"
+    },
+    {
+     "name": "Universe00.ZeroOverZero.maximal",
+     "module": "Universe00",
+     "statement": "∀ (ψ₀ : Universe00.ZeroOverZero) (s₁ s₂ : Universe00.PhysicalState), s₁ ∈ ψ₀.potential_state → s₂ ∈ ψ₀.potential_state"
+    },
+    {
+     "name": "Universe00.ZeroOverZero.potential_state",
+     "module": "Universe00",
+     "statement": "Universe00.ZeroOverZero → Set Universe00.PhysicalState"
+    }
+   ],
+   "theorems": [
+    {
+     "name": "Universe00.PhysicalState.error_nonneg",
+     "module": "Universe00",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (self : Universe00.PhysicalState), 0 ≤ self.error",
+     "status": "fechado"
+    },
+    {
+     "name": "Universe00.PhysicalState.mk.inj",
+     "module": "Universe00",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ {value error : ℝ} {error_nonneg : 0 ≤ error} {value_1 error_1 : ℝ} {error_nonneg_1 : 0 ≤ error_1},   { value := value, error := error, error_nonneg := error_nonneg } =       { value := value_1, error := error_1, error_nonneg := error_nonneg_1 } →     value = value_1 ∧ error = error_1",
+     "status": "fechado"
+    },
+    {
+     "name": "Universe00.PhysicalState.mk.injEq",
+     "module": "Universe00",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (value error : ℝ) (error_nonneg : 0 ≤ error) (value_1 error_1 : ℝ) (error_nonneg_1 : 0 ≤ error_1),   ({ value := value, error := error, error_nonneg := error_nonneg } =       { value := value_1, error := error_1, error_nonneg := error_nonneg_1 }) =     (value = value_1 ∧ error = error_1)",
+     "status": "fechado"
+    },
+    {
+     "name": "Universe00.PhysicalState.mk.sizeOf_spec",
+     "module": "Universe00",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (value error : ℝ) (error_nonneg : 0 ≤ error),   sizeOf { value := value, error := error, error_nonneg := error_nonneg } =     1 + sizeOf value + sizeOf error + sizeOf error_nonneg",
+     "status": "fechado"
+    },
+    {
+     "name": "Universe00.error_parametrization_principle",
+     "module": "Universe00",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (ideal : ℝ) (system : Universe00.PhysicalState) (ε : ℝ) (ε_crit : Universe00.CriticalError),   Universe00.Operational system ε_crit →     Universe00.ParametricallySolvable ideal system ε → ∃ f, ∀ δ > 0, ∃ ε₀, ∀ ε < ε₀, f ε < δ",
+     "status": "fechado"
+    }
+   ],
+   "integrity": [],
+   "note": "CORRIGIDO PELO MVEI (renomear-imports-mathlib, tatica-encontrada, vocabulario-lean4, z-provas-reparadas, zy-enunciados-do-autor, zz-refutacoes): 2 import(s) trocados pelo nome do módulo na versão do Mathlib do projeto, em 1 arquivo(s); 5 prova(s) trocada(s) pela tática que o MVEI achou para o mesmo enunciado (axiomas viram teoremas), em 3 arquivo(s); trocas de grafia com o mesmo nome e o mesmo enunciado em 8 arquivo(s): abbrev 4, nomes_mathlib 7, noncomputable 8, notacao_escopo 1, palavra_chave 4; 6 prova(s) reescrita(s), conferidas no Lean do projeto: scarcity_resolution, compensation_degrades, higher_snr_increases_capacity, higher_renewable_reduces_carbon, titanium_better_than_aluminum, high_reynolds_turbulent; 2 enunciado(s) reescrito(s) a pedido do autor, conferidos no Lean do projeto: vantagem_longevidade, renewable_target_achievable; 2 negação(ões) provada(s) no kernel: vantagem_longevidade, renewable_target_achievable. RECONSTRUÍDO: a configuração original não compila; o MVEI gerou um lakefile com Universe00 e o Mathlib v4.36.0-rc2 e compilou o que foi possível",
+   "corrections": [
+    "renomear-imports-mathlib",
+    "tatica-encontrada",
+    "vocabulario-lean4",
+    "z-provas-reparadas",
+    "zy-enunciados-do-autor",
+    "zz-refutacoes"
+   ],
+   "lakefile_gerado": "import Lake\nopen Lake DSL\n\npackage mveiReconstruido\n\nrequire mathlib from git\n  \"https://github.com/leanprover-community/mathlib4\" @ \"v4.36.0-rc2\"\n\n@[default_target] lean_lib MveiReconstruido where\n  srcDir := \".\"\n  globs := #[.one `Universe00]\n",
+   "avulso": false,
+   "salvage": [
+    {
+     "arquivo": ".formal_foundations/lean/NavierStokes.lean",
+     "linha": 72,
+     "nome": "NavierStokes.navier_stokes_parametrization",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 87: linarith failed to find a contradiction case h.left u : VelocityField p : PressureField h_ns : NavierStokesEqs u p x : ℝ a✝ : 1 + x < 0 ⊢ False failed",
+     "coluna": 4,
+     "trecho": "    ⟦l⟧inarith",
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "mesmo arquivo que Universe00"
+     }
+    },
+    {
+     "arquivo": ".formal_foundations/lean/NavierStokes.lean",
+     "linha": 102,
+     "nome": "NavierStokes.stabilization_maintains_operational_bounds",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "mesmo arquivo que Universe00"
+     }
+    },
+    {
+     "arquivo": ".formal_foundations/lean/NavierStokes.lean",
+     "linha": 115,
+     "nome": "NavierStokes.turbulence_parametric_control",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 126: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce case h u : VelocityField p : PressureField h_ns : NavierStokesEqs u p ε_crit : ℕ h_pos : ε_crit > 0 ⊢ ↑ε_crit > 0 ∧ ∀ (V : Set (ℝ × ℝ × ℝ)), ",
+     "coluna": 8,
+     "trecho": "  intro ⟦V⟧ h_turb",
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "mesmo arquivo que Universe00"
+     }
+    },
+    {
+     "arquivo": ".formal_foundations/lean/YangMills.lean",
+     "linha": 49,
+     "nome": "YangMills.mass_gap_exists",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "prefixo do pacote"
+     }
+    },
+    {
+     "arquivo": ".formal_foundations/lean/YangMills.lean",
+     "linha": 71,
+     "nome": "YangMills.energy_quantization",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "prefixo do pacote"
+     }
+    },
+    {
+     "arquivo": ".formal_foundations/lean/YangMills.lean",
+     "linha": 81,
+     "nome": "YangMills.reset_consumes_mass_gap",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 88: type expected, got (state_after.energy_nonneg : 0 ≤ state_after.energy)",
+     "coluna": 14,
+     "trecho": "  (h_nonneg : ⟦s⟧tate_after.energy_nonneg) →",
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "prefixo do pacote"
+     }
+    },
+    {
+     "arquivo": ".formal_foundations/lean/YangMills.lean",
+     "linha": 93,
+     "nome": "YangMills.confinement_below_gap",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "prefixo do pacote"
+     }
+    },
+    {
+     "arquivo": ".formal_foundations/lean/YangMills.lean",
+     "linha": 102,
+     "nome": "YangMills.reset_reversibility",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "prefixo do pacote"
+     }
+    },
+    {
+     "arquivo": ".formal_foundations/lean/YangMills.lean",
+     "linha": 116,
+     "nome": "YangMills.energy_stability",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "prefixo do pacote"
+     }
+    },
+    {
+     "arquivo": ".formal_foundations/lean/YangMills.lean",
+     "linha": 126,
+     "nome": "YangMills.yang_mills_analogy",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Universe00.Universe00": "prefixo do pacote"
+     }
+    }
+   ],
+   "preenchimento": [
+    {
+     "tipo": "axioma",
+     "nome": "Universe00.ZeroOverZero.potential_state",
+     "enunciado": "Universe00.ZeroOverZero → Set Universe00.PhysicalState",
+     "resultado": "sem resultado",
+     "tatica": ""
+    },
+    {
+     "tipo": "axioma",
+     "nome": "Universe00.ZeroOverZero.maximal",
+     "enunciado": "∀ (ψ₀ : Universe00.ZeroOverZero) (s₁ s₂ : Universe00.PhysicalState), s₁ ∈ ψ₀.potential_state → s₂ ∈ ψ₀.potential_state",
+     "resultado": "sem resultado",
+     "tatica": ""
+    }
+   ],
+   "summary": {
+    "fechado": 5,
+    "aberto-sorry": 0,
+    "condicional": 0
+   },
+   "hora_commit_mvei": 1793824446
+  },
+  {
+   "repo": "UMA",
+   "path": "formal_proofs/lean",
+   "toolchain": "",
+   "toolchain_used": "padrão do elan",
+   "needs_mathlib": true,
+   "build_ok": false,
+   "build_seconds": 0.0,
+   "build_error": "",
+   "sorry_warnings": 0,
+   "reconstructed": false,
+   "bridges": [],
+   "declared_axioms": [],
+   "theorems": [],
+   "integrity": [],
+   "note": "AVULSO: arquivos .lean sem lakefile; a configuração original não compila; o MVEI reconstruiu o lakefile com o Mathlib v4.19.0, mas o código também não compila: error: ././././IndeterminacaoZeroDivZero.lean:55:15: failed to synthesize | error: ././././IndeterminacaoZeroDivZero.lean:72:0: unsolved goals",
+   "corrections": [],
+   "lakefile_gerado": "",
+   "avulso": true,
+   "salvage": [
+    {
+     "arquivo": "formal_proofs/lean/IndeterminacaoZeroDivZero.lean",
+     "linha": 38,
+     "nome": "IndeterminacaoContextual.resolver_bem_definida",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/IndeterminacaoZeroDivZero.lean",
+     "linha": 64,
+     "nome": "SistemaTransformacao.transformacao_valor_zero",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 72: unsolved goals case h α : Type u_1 inst✝¹ : Field α inst✝ : LinearOrder α s : SistemaTransformacao α h : s.valor_inicial = 0 h_denom : s.energia_degradacao ≠ 0 ⊢ 0 = s.energia_processo",
+     "coluna": 0,
+     "trecho": "⟦b⟧y"
+    },
+    {
+     "arquivo": "formal_proofs/lean/IndeterminacaoZeroDivZero.lean",
+     "linha": 115,
+     "nome": "ProtocoloCivilizacaoAutonoma.autossuficiencia_minima",
+     "status": "erro",
+     "axioms": [
+      "sorryAx"
+     ],
+     "erro": "linha 117: function expected at ProtocoloCivilizacaoAutonoma term has type ?m.4797",
+     "coluna": 37,
+     "trecho": " autossuficiencia_minima (p : ⟦P⟧rotocoloCivilizacaoAutonoma α"
+    },
+    {
+     "arquivo": "formal_proofs/lean/IndeterminacaoZeroDivZero.lean",
+     "linha": 126,
+     "nome": "ProtocoloCivilizacaoAutonoma.independencia_logistica_absoluta_alcancavel",
+     "status": "erro",
+     "axioms": [
+      "sorryAx"
+     ],
+     "erro": "linha 129: function expected at ProtocoloCivilizacaoAutonoma term has type ?m.5402",
+     "coluna": 9,
+     "trecho": "  ∃ (p : ⟦P⟧rotocoloCivilizacaoAutonoma α"
+    },
+    {
+     "arquivo": "formal_proofs/lean/IndeterminacaoZeroDivZero.lean",
+     "linha": 156,
+     "nome": "BateriaMagnetica.energia_perpetua",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/IndeterminacaoZeroDivZero.lean",
+     "linha": 168,
+     "nome": "BateriaMagnetica.vantagem_longevidade",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/IndeterminacaoZeroDivZero.lean",
+     "linha": 201,
+     "nome": "SistemaCriptoPrimosPares.descentralizado",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/IndeterminacaoZeroDivZero.lean",
+     "linha": 208,
+     "nome": "independencia_logistica_absoluta_viavel",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 217: function expected at ProtocoloCivilizacaoAutonoma term has type ?m.10597",
+     "coluna": 11,
+     "trecho": "  ∃ (pca : ⟦P⟧rotocoloCivilizacaoAutonoma ℝ"
+    },
+    {
+     "arquivo": "formal_proofs/lean/MVEI_Refutacoes.lean",
+     "linha": 9,
+     "nome": "MVEI.Refutacoes.vantagem_longevidade_falso",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "IndeterminacaoZeroDivZero"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/MVEI_Refutacoes.lean",
+     "linha": 25,
+     "nome": "MVEI.Refutacoes.renewable_target_achievable_falso",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "IndeterminacaoZeroDivZero"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 114,
+     "nome": "Universe00.pure_potential_unity",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 120,
+     "nome": "Universe00.transformation_preserves_potential",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 126,
+     "nome": "Universe00.potential_conservation_lemma",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Universe00.potential_conservation"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 133,
+     "nome": "Universe00.decomposition_completeness",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 137: unsolved goals case h m : MaterialState ⊢ 1 ≤ m.constituents",
+     "coluna": 51,
+     "trecho": ", a.count = m.constituents := ⟦b⟧y",
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 140,
+     "nome": "Universe00.reconstruction_sufficiency",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Universe00.configuration_realizable"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 166,
+     "nome": "Universe00.prime_security_hardness",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx"
+     ],
+     "erro": "linha 174: unknown constant 'Nat.mul_lt_mul'",
+     "coluna": 12,
+     "trecho": "      apply ⟦N⟧at.mul_lt_mul",
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 193,
+     "nome": "Universe00.motion_nullification",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 199: no goals to be solved",
+     "coluna": 2,
+     "trecho": "  ⟦r⟧ing_nf",
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ],
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [Universe00.compensate]; done) | (simp_all [Universe00.compensate]; done) | (unfold Universe00.compensate; decide; done) | (unfold Universe00.compensate; rfl; done) | (simp [Universe00.compensate]; omega; done) | (intros; simp only [Universe00.compensate]; omega; done) | (intros; simp_all [Universe00.compensate]; done) | (intro x; cases x <;> simp [Universe00.compensate]; done) | (constructor <;> simp [Universe00.compensate]; done) | (norm_num [Universe00.compensate]; done) | (intros; norm_num [Universe00.compensate] at *; done) | (simp [Universe00.compensate]; ring; done) | (unfold Universe00.compensate; ring; done) | (simp [Universe00.compensate]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 217,
+     "nome": "Universe00.fleet_optimization",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 252,
+     "nome": "Universe00.zero_knowledge_security",
+     "status": "fechado",
+     "axioms": [
+      "propext"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 282,
+     "nome": "Universe00.waste_elimination",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Universe00.pure_potential_exists"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 291,
+     "nome": "Universe00.infinite_recyclability",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 297,
+     "nome": "Universe00.scarcity_resolution",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 316,
+     "nome": "Universe00.precision_achievable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 362,
+     "nome": "Universe00.validation_sound",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_core.lean",
+     "linha": 371,
+     "nome": "Universe00.system_integration",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Universe00.pure_potential_exists"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_extended.lean",
+     "linha": 66,
+     "nome": "Universe00Extended.compensation_degrades",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_extended.lean",
+     "linha": 147,
+     "nome": "Universe00Extended.titanium_better_than_aluminum",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_extended.lean",
+     "linha": 183,
+     "nome": "Universe00Extended.sufficient_generation_positive",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_extended.lean",
+     "linha": 192,
+     "nome": "Universe00Extended.renewable_target_achievable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_extended.lean",
+     "linha": 213,
+     "nome": "Universe00Extended.negative_gibbs_spontaneous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_extended.lean",
+     "linha": 249,
+     "nome": "Universe00Extended.high_reynolds_turbulent",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_extended.lean",
+     "linha": 286,
+     "nome": "Universe00Extended.higher_snr_increases_capacity",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_extended.lean",
+     "linha": 309,
+     "nome": "Universe00Extended.high_cpk_capable",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    },
+    {
+     "arquivo": "formal_proofs/lean/universe00_extended.lean",
+     "linha": 473,
+     "nome": "Universe00Extended.higher_renewable_reduces_carbon",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.Topology.Instances.Real"
+     ]
+    }
+   ],
+   "preenchimento": [],
+   "summary": {
+    "fechado": 0,
+    "aberto-sorry": 0,
+    "condicional": 0
+   },
+   "hora_commit_mvei": 1793824446
+  },
+  {
+   "repo": "UMA",
+   "path": "formal_verification",
+   "toolchain": "",
+   "toolchain_used": "padrão do elan",
+   "needs_mathlib": true,
+   "build_ok": false,
+   "build_seconds": 0.0,
+   "build_error": "",
+   "sorry_warnings": 0,
+   "reconstructed": false,
+   "bridges": [],
+   "declared_axioms": [],
+   "theorems": [],
+   "integrity": [],
+   "note": "AVULSO: arquivos .lean sem lakefile; nenhum arquivo compilou",
+   "corrections": [],
+   "lakefile_gerado": "",
+   "avulso": true,
+   "salvage": [
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 39,
+     "nome": "UMA.Singularity.sinc_removable_singularity",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 48,
+     "nome": "UMA.Singularity.lhopital_rule_zero_over_zero",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 80,
+     "nome": "UMA.PrimeSync.prime_proximity",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 86: typeclass instance problem is stuck, it is often due to metavariables FloorSemiring (?m.6542 p)",
+     "coluna": 57,
+     "trecho": "|Int.ofNat p - Int.ofNat n| ≤ ⟦I⟧nt.log n := by",
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 88,
+     "nome": "UMA.PrimeSync.prime_frequencies_independent",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx"
+     ],
+     "erro": "linha 95: invalid field notation, type is not of the form (C ...) where C is a constant Nat.Prime.coprime_iff_not_dvd has type Nat.Prime ?m.6949 → (Nat.Coprime ?m.6949 ?m.6950 ↔ ¬?m.6949 ∣ ?m.6950)",
+     "coluna": 8,
+     "trecho": "  exact ⟦N⟧at.Prime.coprime_iff_not_dvd.",
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 96,
+     "nome": "UMA.PrimeSync.no_resonance_buildup",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 143,
+     "nome": "UMA.Gyroscope.quaternion_no_gimbal_lock",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 159,
+     "nome": "UMA.Gyroscope.gyroscopic_stability",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 180,
+     "nome": "UMA.Logistics.triangle_inequality",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 188,
+     "nome": "UMA.Logistics.nearest_neighbor_approximation",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 229,
+     "nome": "UMA.NewMath.real_embeds_in_singularity",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 236: unsolved goals r : ℝ ⊢ Filter.map (fun x => r) (𝓝[≠] 0) ≤ 𝓝 r",
+     "coluna": 26,
+     "trecho": "  use ⟨fun _ => r, 0, ⟨r, ⟦b⟧y simp [Filter.Tendsto]⟩⟩",
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/UMA_Foundation.lean",
+     "linha": 252,
+     "nome": "UMA.Soundness.uma_framework_sound",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 263: failed to infer binder type when the resulting type of a declaration is explicitly provided, all holes (e.g., `_`) in the header are resolved before the declaration body is processed",
+     "coluna": 13,
+     "trecho": "    (∀ p₁ p₂ ⟦p⟧₃, UMA.Logistics.distance p₁ ",
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 35,
+     "nome": "Universe00.zero_over_zero_is_one",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 38,
+     "nome": "Universe00.lhopital_zero_form",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 49,
+     "nome": "Universe00.unique_prime_factorization",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 65,
+     "nome": "Universe00.prime_event_collision_free",
+     "status": "aberto-sorry",
+     "axioms": [
+      "sorryAx"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 90,
+     "nome": "Universe00.gyro_stability",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 115,
+     "nome": "Universe00.tmfm_energy_conservation",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 140,
+     "nome": "Universe00.normal_implies_critical",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 161,
+     "nome": "Universe00.system_is_antifragile",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 178,
+     "nome": "Universe00.swarm_learning_superlinear",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 184: linarith failed to find a contradiction case h n : ℕ f : ℝ hn : n ≥ 2 hf : f > 0 h1 : ↑n * f * (↑n - 1) = ↑n * f * ↑n - ↑n * f h2 : ↑n ≥ 2 a✝ : ↑n * f ≥ ↑n * f * (↑n - 1) ⊢ False failed",
+     "coluna": 2,
+     "trecho": "  ⟦n⟧linarith [sq_nonneg ((n : ℝ) ",
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 200,
+     "nome": "Universe00.blockchain_unique_ids",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx"
+     ],
+     "erro": "linha 207: omega could not prove the goal: a possible counterexample may satisfy the constraints b ≥ 0 a ≥ 0 a - b ≥ 0 where a := ↑i b := ↑blocks.length",
+     "coluna": 25,
+     "trecho": "      (blocks.get ⟨i, by ⟦o⟧mega⟩).block_id ≠ (blocks.get",
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    },
+    {
+     "arquivo": "formal_verification/lean/UNIVERSE_00_AXIOMS.lean",
+     "linha": 229,
+     "nome": "Universe00.universe00_stability",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "import_trocado": [
+      "Mathlib.Data.Nat.Prime",
+      "Mathlib.NumberTheory.Primes"
+     ]
+    }
+   ],
+   "preenchimento": [],
+   "summary": {
+    "fechado": 0,
+    "aberto-sorry": 0,
+    "condicional": 0
+   },
+   "hora_commit_mvei": 1793824446
+  }
+ ]
+}
