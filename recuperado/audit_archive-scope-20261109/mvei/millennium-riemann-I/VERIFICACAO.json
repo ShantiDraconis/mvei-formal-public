@@ -1,0 +1,4430 @@
+{
+ "generated_at": "2026-11-05T15:19:16+00:00",
+ "standard_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "source_repository": "ShantiDraconis/millennium-riemann-I",
+ "verified_commit": "ae79aed383c696c2ecce69e24e711d26beddd64d",
+ "projects": [
+  {
+   "repo": "millennium-riemann-I",
+   "path": ".",
+   "toolchain": "leanprover/lean4:stable",
+   "toolchain_used": "leanprover/lean4:v4.19.0",
+   "needs_mathlib": true,
+   "build_ok": false,
+   "build_seconds": 0.0,
+   "build_error": "o download do Mathlib falhou: ✔ [40/42] Built Cache.Main (588ms) | ✔ [41/42] Built Cache.Main:c.o (640ms) | ✔ [42/42] Built cache:exe (687ms)",
+   "sorry_warnings": 6,
+   "reconstructed": true,
+   "bridges": [
+    {
+     "repo": "millennium-riemann-I",
+     "project": ".",
+     "theorem": "ATKTerminalStaging.terminal_closure",
+     "statement": "∀ (ExactEndpoint : Prop), ExactEndpoint",
+     "verdict": "refutável",
+     "tactic": "intro h; simp_all",
+     "attempts": [
+      "fechar: decide",
+      "fechar: rfl",
+      "fechar: trivial",
+      "fechar: simp",
+      "fechar: omega",
+      "fechar: simp_all",
+      "fechar: exact?",
+      "refutar: intro h; simp_all"
+     ]
+    }
+   ],
+   "declared_axioms": [
+    {
+     "name": "Collapse.SymbolicZeta.G",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "statement": "Collapse.CollapseComplex → ℝ"
+    },
+    {
+     "name": "Collapse.SymbolicZeta.chiClassical",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "statement": "ℂ → ℂ"
+    },
+    {
+     "name": "Collapse.SymbolicZeta.chiI",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "statement": "Collapse.CollapseComplex → Collapse.CollapseComplex"
+    },
+    {
+     "name": "Collapse.SymbolicZeta.functionalEquation",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "statement": "∀ (s : Collapse.CollapseComplex),   Collapse.SymbolicZeta.zetaI s = Collapse.SymbolicZeta.chiI s * Collapse.SymbolicZeta.zetaI (1 - s)"
+    },
+    {
+     "name": "Collapse.SymbolicZeta.zetaI",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "statement": "Collapse.CollapseComplex → Collapse.CollapseComplex"
+    },
+    {
+     "name": "Riemann.Sim.analyze_i_kernel_spectrum_external",
+     "module": "src.Sim.Bridges",
+     "statement": "ℝ → IO (List ℝ)"
+    },
+    {
+     "name": "Riemann.Sim.compute_zeros_external",
+     "module": "src.Sim.Bridges",
+     "statement": "ℕ → IO (List ℂ)"
+    },
+    {
+     "name": "Riemann.Sim.computed_zeros_on_critical_line",
+     "module": "src.Sim.Numerics",
+     "statement": "Prop"
+    },
+    {
+     "name": "Riemann.Sim.functional_equation_verified_numerically",
+     "module": "src.Sim.Numerics",
+     "statement": "Prop"
+    },
+    {
+     "name": "Riemann.Sim.i_kernel_approximations_converge",
+     "module": "src.Sim.Numerics",
+     "statement": "Prop"
+    },
+    {
+     "name": "Riemann.Sim.load_zeros_from_csv",
+     "module": "src.Sim.Bridges",
+     "statement": "String → IO (List ℂ)"
+    },
+    {
+     "name": "Riemann.Sim.numeric_evidence_first_10_13_zeros",
+     "module": "src.Sim.Numerics",
+     "statement": "Prop"
+    },
+    {
+     "name": "Riemann.Sim.verify_functional_equation_external",
+     "module": "src.Sim.Bridges",
+     "statement": "ℂ → IO Bool"
+    }
+   ],
+   "theorems": [
+    {
+     "name": "ATKTerminalStaging.terminal_closure",
+     "module": "formal.ATKTerminalStaging",
+     "axioms": [
+      "sorryAx"
+     ],
+     "statement": "∀ (ExactEndpoint : Prop), ExactEndpoint",
+     "status": "aberto-sorry"
+    },
+    {
+     "name": "Collapse.CollapseComplex.add.eq_1",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Collapse.CollapseComplex), z.add w = { re := z.re + w.re, im := z.im + w.im, indet := z.indet + w.indet }",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.add_assoc",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a b c : Collapse.CollapseComplex), a + b + c = a + (b + c)",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.add_comm",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a b : Collapse.CollapseComplex), a + b = b + a",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.add_left_neg",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a : Collapse.CollapseComplex), -a + a = 0",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.add_zero",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a : Collapse.CollapseComplex), a + 0 = a",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.conj.eq_1",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.conj = { re := z.re, im := -z.im, indet := z.indet }",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.conj_add",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Collapse.CollapseComplex), (z + w).conj = z.conj + w.conj",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.conj_conj",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.conj.conj = z",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.conj_mul",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Collapse.CollapseComplex), (z * w).conj = z.conj * w.conj",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.deltaI.eq_1",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.deltaI = { re := 0, im := 0, indet := z.indet }",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.deltaI_add",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Collapse.CollapseComplex), (z + w).deltaI = z.deltaI + w.deltaI",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.deltaI_idem",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.deltaI.deltaI = z.deltaI",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.deltaI_smul",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ («λ» : ℝ) (z : Collapse.CollapseComplex),   (Collapse.CollapseComplex.ofReal «λ» * z).deltaI = Collapse.CollapseComplex.ofReal «λ» * z.deltaI",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.ext",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ {z w : Collapse.CollapseComplex}, z.re = w.re → z.im = w.im → z.indet = w.indet → z = w",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.ext_iff",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ {z w : Collapse.CollapseComplex}, z = w ↔ z.re = w.re ∧ z.im = w.im ∧ z.indet = w.indet",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.image_deltaI",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (w : Collapse.CollapseComplex), (∃ z, z.deltaI = w) ↔ w.re = 0 ∧ w.im = 0",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.kernel_deltaI",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.deltaI = 0 ↔ z.indet = 0",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.kernel_toComplex",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.toComplex = 0 ↔ z.re = 0 ∧ z.im = 0",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.left_distrib",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a b c : Collapse.CollapseComplex), a * (b + c) = a * b + a * c",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.mk.inj",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ {re im indet re_1 im_1 indet_1 : ℝ},   { re := re, im := im, indet := indet } = { re := re_1, im := im_1, indet := indet_1 } →     re = re_1 ∧ im = im_1 ∧ indet = indet_1",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.mk.injEq",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (re im indet re_1 im_1 indet_1 : ℝ),   ({ re := re, im := im, indet := indet } = { re := re_1, im := im_1, indet := indet_1 }) =     (re = re_1 ∧ im = im_1 ∧ indet = indet_1)",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.mk.sizeOf_spec",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (re im indet : ℝ), sizeOf { re := re, im := im, indet := indet } = 1 + sizeOf re + sizeOf im + sizeOf indet",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.mul.eq_1",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Collapse.CollapseComplex),   z.mul w = { re := z.re * w.re - z.im * w.im, im := z.re * w.im + z.im * w.re, indet := z.indet * w.indet }",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.mul_assoc",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a b c : Collapse.CollapseComplex), a * b * c = a * (b * c)",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.mul_comm",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a b : Collapse.CollapseComplex), a * b = b * a",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.mul_one",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a : Collapse.CollapseComplex), a * 1 = a",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.mul_zero",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a : Collapse.CollapseComplex), a * 0 = 0",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.neg.eq_1",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.neg = { re := -z.re, im := -z.im, indet := -z.indet }",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.normI.eq_1",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.normI = √(z.re ^ 2 + z.im ^ 2) + |z.indet|",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.normI_add_le",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Collapse.CollapseComplex), (z + w).normI ≤ z.normI + w.normI",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.normI_eq_zero",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.normI = 0 ↔ z = 0",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.normI_nonneg",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), 0 ≤ z.normI",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.ofReal.eq_1",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (r : ℝ), Collapse.CollapseComplex.ofReal r = { re := r, im := 0, indet := 0 }",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.one_mul",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a : Collapse.CollapseComplex), 1 * a = a",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.right_distrib",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a b c : Collapse.CollapseComplex), (a + b) * c = a * c + b * c",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.toComplex.eq_1",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Collapse.CollapseComplex), z.toComplex = { re := z.re, im := z.im }",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.toComplex_add",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Collapse.CollapseComplex), (z + w).toComplex = z.toComplex + w.toComplex",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.toComplex_mul",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Collapse.CollapseComplex), (z * w).toComplex = z.toComplex * w.toComplex",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.toComplex_ringHom",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Collapse.CollapseComplex),   (z + w).toComplex = z.toComplex + w.toComplex ∧ (z * w).toComplex = z.toComplex * w.toComplex",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.zero_add",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a : Collapse.CollapseComplex), 0 + a = a",
+     "status": "fechado"
+    },
+    {
+     "name": "Collapse.CollapseComplex.zero_mul",
+     "module": "MillenniumRiemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a : Collapse.CollapseComplex), 0 * a = 0",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.close",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} (self : DirectEndpointRule.Rule Source Witness Endpoint)   (w : Witness), self.Valid w → Endpoint",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.mk.inj",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} {Valid : Witness → Prop} {produce : Source → ∃ w, Valid w}   {close : ∀ (w : Witness), Valid w → Endpoint} {Valid_1 : Witness → Prop} {produce_1 : Source → ∃ w, Valid_1 w}   {close_1 : ∀ (w : Witness), Valid_1 w → Endpoint},   { Valid := Valid, produce := produce, close := close } =       { Valid := Valid_1, produce := produce_1, close := clos",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.mk.injEq",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [
+      "propext"
+     ],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} (Valid : Witness → Prop) (produce : Source → ∃ w, Valid w)   (close : ∀ (w : Witness), Valid w → Endpoint) (Valid_1 : Witness → Prop) (produce_1 : Source → ∃ w, Valid_1 w)   (close_1 : ∀ (w : Witness), Valid_1 w → Endpoint),   ({ Valid := Valid, produce := produce, close := close } =       { Valid := Valid_1, produce := produce_1, close := clo",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.mk.sizeOf_spec",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} [inst : SizeOf Source] [inst_1 : SizeOf Witness]   [inst_2 : SizeOf Endpoint] (Valid : Witness → Prop) (produce : Source → ∃ w, Valid w)   (close : ∀ (w : Witness), Valid w → Endpoint), sizeOf { Valid := Valid, produce := produce, close := close } = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Rule.produce",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop} (self : DirectEndpointRule.Rule Source Witness Endpoint),   Source → ∃ w, self.Valid w",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.endpoint.sizeOf_spec",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "sizeOf DirectEndpointRule.Stage.endpoint = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.ofNat_toCtorIdx",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ (x : DirectEndpointRule.Stage), DirectEndpointRule.Stage.ofNat x.toCtorIdx = x",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.source.sizeOf_spec",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "sizeOf DirectEndpointRule.Stage.source = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.verified.sizeOf_spec",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "sizeOf DirectEndpointRule.Stage.verified = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.Stage.witness.sizeOf_spec",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "sizeOf DirectEndpointRule.Stage.witness = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.StrictProgress.decreases",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {State : Type u} (self : DirectEndpointRule.StrictProgress State) (s : State), self.rank (self.step s) < self.rank s",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.StrictProgress.mk.inj",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {State : Type u} {rank : State → ℕ} {step : State → State} {decreases : ∀ (s : State), rank (step s) < rank s}   {rank_1 : State → ℕ} {step_1 : State → State} {decreases_1 : ∀ (s : State), rank_1 (step_1 s) < rank_1 s},   { rank := rank, step := step, decreases := decreases } =       { rank := rank_1, step := step_1, decreases := decreases_1 } →     rank = rank_1 ∧ step = step_1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.StrictProgress.mk.injEq",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [
+      "propext"
+     ],
+     "statement": "∀ {State : Type u} (rank : State → ℕ) (step : State → State) (decreases : ∀ (s : State), rank (step s) < rank s)   (rank_1 : State → ℕ) (step_1 : State → State) (decreases_1 : ∀ (s : State), rank_1 (step_1 s) < rank_1 s),   ({ rank := rank, step := step, decreases := decreases } =       { rank := rank_1, step := step_1, decreases := decreases_1 }) =     (rank = rank_1 ∧ step = step_1)",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.StrictProgress.mk.sizeOf_spec",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {State : Type u} [inst : SizeOf State] (rank : State → ℕ) (step : State → State)   (decreases : ∀ (s : State), rank (step s) < rank s), sizeOf { rank := rank, step := step, decreases := decreases } = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.direct_endpoint",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {Source : Prop} {Witness : Type u} {Endpoint : Prop},   DirectEndpointRule.Rule Source Witness Endpoint → Source → Endpoint",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.forwardDependency_wellFounded",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "WellFounded DirectEndpointRule.forwardDependency",
+     "status": "fechado"
+    },
+    {
+     "name": "DirectEndpointRule.no_infinite_descent",
+     "module": "formal.DirectEndpointRule",
+     "axioms": [],
+     "statement": "∀ {State : Type u} (p : DirectEndpointRule.StrictProgress State), WellFounded fun a b => p.rank a < p.rank b",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.I_components",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "Millennium.Riemann.CollapseComplex.I.re = 0 ∧   Millennium.Riemann.CollapseComplex.I.im = 0 ∧ Millennium.Riemann.CollapseComplex.I.indet = 1",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.add.eq_1",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Millennium.Riemann.CollapseComplex),   z.add w = { re := z.re + w.re, im := z.im + w.im, indet := z.indet + w.indet }",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.add_assoc",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x y z : Millennium.Riemann.CollapseComplex), x + y + z = x + (y + z)",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.add_comm",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x y : Millennium.Riemann.CollapseComplex), x + y = y + x",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.add_zero",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x : Millennium.Riemann.CollapseComplex), x + 0 = x",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.i_components",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "Millennium.Riemann.CollapseComplex.i.re = 0 ∧   Millennium.Riemann.CollapseComplex.i.im = 1 ∧ Millennium.Riemann.CollapseComplex.i.indet = 0",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.left_distrib",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x y z : Millennium.Riemann.CollapseComplex), x * (y + z) = x * y + x * z",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.mk.inj",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ {re im indet re_1 im_1 indet_1 : ℝ},   { re := re, im := im, indet := indet } = { re := re_1, im := im_1, indet := indet_1 } →     re = re_1 ∧ im = im_1 ∧ indet = indet_1",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.mk.injEq",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (re im indet re_1 im_1 indet_1 : ℝ),   ({ re := re, im := im, indet := indet } = { re := re_1, im := im_1, indet := indet_1 }) =     (re = re_1 ∧ im = im_1 ∧ indet = indet_1)",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.mk.sizeOf_spec",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (re im indet : ℝ), sizeOf { re := re, im := im, indet := indet } = 1 + sizeOf re + sizeOf im + sizeOf indet",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.mul.eq_1",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z w : Millennium.Riemann.CollapseComplex),   z.mul w =     { re := z.re * w.re - z.im * w.im, im := z.re * w.im + z.im * w.re,       indet := z.re * w.indet + w.re * z.indet + z.indet * w.indet }",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.mul_assoc",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x y z : Millennium.Riemann.CollapseComplex), x.im * y.im * z.indet = y.im * z.im * x.indet → x * y * z = x * (y * z)",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.mul_comm",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x y : Millennium.Riemann.CollapseComplex), x * y = y * x",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.mul_one",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x : Millennium.Riemann.CollapseComplex), x * 1 = x",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.ofReal.eq_1",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (r : ℝ), Millennium.Riemann.CollapseComplex.ofReal r = { re := r, im := 0, indet := 0 }",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.ofReal_add",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a b : ℝ),   Millennium.Riemann.CollapseComplex.ofReal (a + b) =     Millennium.Riemann.CollapseComplex.ofReal a + Millennium.Riemann.CollapseComplex.ofReal b",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.ofReal_mul",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (a b : ℝ),   Millennium.Riemann.CollapseComplex.ofReal (a * b) =     Millennium.Riemann.CollapseComplex.ofReal a * Millennium.Riemann.CollapseComplex.ofReal b",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.one.eq_1",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "Millennium.Riemann.CollapseComplex.one = { re := 1, im := 0, indet := 0 }",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.one_mul",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x : Millennium.Riemann.CollapseComplex), 1 * x = x",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.right_distrib",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x y z : Millennium.Riemann.CollapseComplex), (x + y) * z = x * z + y * z",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.zero.eq_1",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "Millennium.Riemann.CollapseComplex.zero = { re := 0, im := 0, indet := 0 }",
+     "status": "fechado"
+    },
+    {
+     "name": "Millennium.Riemann.CollapseComplex.zero_add",
+     "module": "lean.millennium.Riemann.CollapseComplex",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (x : Millennium.Riemann.CollapseComplex), 0 + x = x",
+     "status": "fechado"
+    },
+    {
+     "name": "Riemann.Zeros.NontrivialZero.in_strip_left",
+     "module": "cross.lean.Riemann.Zeros.Nontrivial",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (self : Riemann.Zeros.NontrivialZero), 0 < self.s.re",
+     "status": "fechado"
+    },
+    {
+     "name": "Riemann.Zeros.NontrivialZero.in_strip_right",
+     "module": "cross.lean.Riemann.Zeros.Nontrivial",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (self : Riemann.Zeros.NontrivialZero), self.s.re < 1",
+     "status": "fechado"
+    },
+    {
+     "name": "Riemann.Zeros.NontrivialZero.is_zero",
+     "module": "cross.lean.Riemann.Zeros.Nontrivial",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "Riemann.Zeros.NontrivialZero → True",
+     "status": "fechado"
+    },
+    {
+     "name": "Riemann.Zeros.NontrivialZero.mk.inj",
+     "module": "cross.lean.Riemann.Zeros.Nontrivial",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ {s : ℂ} {is_zero : True} {in_strip_left : 0 < s.re} {in_strip_right : s.re < 1} {s_1 : ℂ} {is_zero_1 : True}   {in_strip_left_1 : 0 < s_1.re} {in_strip_right_1 : s_1.re < 1},   { s := s, is_zero := is_zero, in_strip_left := in_strip_left, in_strip_right := in_strip_right } =       { s := s_1, is_zero := is_zero_1, in_strip_left := in_strip_left_1, in_strip_right := in_strip_right_1 } →     s = s",
+     "status": "fechado"
+    },
+    {
+     "name": "Riemann.Zeros.NontrivialZero.mk.injEq",
+     "module": "cross.lean.Riemann.Zeros.Nontrivial",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (s : ℂ) (is_zero : True) (in_strip_left : 0 < s.re) (in_strip_right : s.re < 1) (s_1 : ℂ) (is_zero_1 : True)   (in_strip_left_1 : 0 < s_1.re) (in_strip_right_1 : s_1.re < 1),   ({ s := s, is_zero := is_zero, in_strip_left := in_strip_left, in_strip_right := in_strip_right } =       { s := s_1, is_zero := is_zero_1, in_strip_left := in_strip_left_1, in_strip_right := in_strip_right_1 }) =     (s",
+     "status": "fechado"
+    },
+    {
+     "name": "Riemann.Zeros.NontrivialZero.mk.sizeOf_spec",
+     "module": "cross.lean.Riemann.Zeros.Nontrivial",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (s : ℂ) (is_zero : True) (in_strip_left : 0 < s.re) (in_strip_right : s.re < 1),   sizeOf { s := s, is_zero := is_zero, in_strip_left := in_strip_left, in_strip_right := in_strip_right } =     1 + sizeOf s + sizeOf is_zero + sizeOf in_strip_left + sizeOf in_strip_right",
+     "status": "fechado"
+    },
+    {
+     "name": "Riemann.Zeros.critical_anomalous_exclusive",
+     "module": "cross.lean.Riemann.Zeros.Nontrivial",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Riemann.Zeros.NontrivialZero), ¬(Riemann.Zeros.isCriticalZero z ∧ Riemann.Zeros.isAnomalousZero z)",
+     "status": "fechado"
+    },
+    {
+     "name": "Riemann.Zeros.zero_classification",
+     "module": "cross.lean.Riemann.Zeros.Nontrivial",
+     "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "statement": "∀ (z : Riemann.Zeros.NontrivialZero), Riemann.Zeros.isCriticalZero z ∨ Riemann.Zeros.isAnomalousZero z",
+     "status": "fechado"
+    }
+   ],
+   "integrity": [],
+   "note": "CORRIGIDO PELO MVEI (a-arquivos-corrompidos, imports-no-topo, tatica-encontrada, vocabulario-lean4, z-provas-reparadas, zy-enunciados-do-autor, zz-refutacoes): src/Riemann/Core/ClassicalZeros.lean: merge da branch copilot/add-inumber-class-implementation com main ficou no arquivo (a linha ======= e os nomes das branches soltos); fica o lado da branch, que usa ℂ, isNontrivialZero e Riemann.Core.CriticalStrip como os outros módulos de src/Riemann; o lado de main (isClassicalTrivialZero sobre CollapseComplex) é uma variante de lean/millennium/Riemann/Core/ClassicalZeros.lean, que continua no repositório, e não compila em src/ (não há Millennium.Riemann.CollapseComplex nessa árvore); lean/millennium/Riemann/ExtendedZeta.lean: o merge 5885ccb (2025-11-25 Merge branch 'main' into copilot/add-nova-classe-numerica) juntou dois arquivos criados separadamente nas duas branches (add/add) e o git intercalou as linhas das duas versões: o arquivo não é nenhuma delas; os dois lados declaram nomes diferentes: as duas versões inteiras, uma depois da outra; lean/millennium/Riemann/NumericalHierarchy.lean: o merge 5885ccb (2025-11-25 Merge branch 'main' into copilot/add-nova-classe-numerica) juntou dois arquivos criados separadamente nas duas branches (add/add) e o git intercalou as linhas das duas versões: o arquivo não é nenhuma delas; os dois lados declaram nomes diferentes: as duas versões inteiras, uma depois da outra; imports movidos para o início (antes de comentários de módulo ou de documentação) em 2 arquivo(s); 4 prova(s) trocada(s) pela tática que o MVEI achou para o mesmo enunciado (axiomas viram teoremas), em 3 arquivo(s); trocas de grafia com o mesmo nome e o mesmo enunciado em 57 arquivo(s): campos_mathlib 2, docstring 22, lambda 17, lemma 4, nomes_mathlib 5, noncomputable 42, notacao 69, palavra_chave 4, repr 17; 66 prova(s) reescrita(s), conferidas no Lean do projeto: ext, add_assoc, add_comm, zero_add, add_zero, add_left_neg, mul_assoc, mul_comm, one_mul, mul_one, left_distrib, right_distrib, zero_mul, mul_zero, conj_add, conj_mul, toComplex_add, toComplex_mul, kernel_toComplex, deltaI_add, deltaI_smul, kernel_deltaI, image_deltaI, normI_eq_zero, normI_add_le, pureComplex_closed_add, pureComplex_closed_mul, pureIndet_closed_add, deltaI_image_eq_pureIndet, kernel_deltaI_eq_pureComplex, conj_pureIndet, i_sq, I_sq, i_mul_I, add_zero, mul_one, add_comm, mul_comm, critical_zero_distance, no_infinite_descent, forwardDependency_wellFounded, add_assoc, add_comm, zero_add, add_zero, mul_comm, one_mul, mul_one, left_distrib, right_distrib, ofReal_add, ofReal_mul, functional_eq_preserves_strip, add_assoc, add_comm, zero_add, mul_comm, one_mul, left_distrib, ofCollapseComplex_add, I_squared, I_times_zero, zero_times_I, I_times_one, one_times_I, functional_equation_symmetry; 4 enunciado(s) reescrito(s) a pedido do autor, conferidos no Lean do projeto: toProduct_add, toProduct_mul, ring_isomorphism, mul_assoc; 2 negação(ões) provada(s) no kernel: mul_assoc, mul_assoc. RECONSTRUÍDO: a configuração original não compila; o MVEI gerou um lakefile com MillenniumRiemann, cross, formal, lean, src e o Mathlib v4.19.0 e compilou o que foi possível (erros restantes: error: build cycle detected: | error: ././././MillenniumRiemann/Tests.lean: bad import 'MillenniumRiemann')",
+   "corrections": [
+    "a-arquivos-corrompidos",
+    "imports-no-topo",
+    "tatica-encontrada",
+    "vocabulario-lean4",
+    "z-provas-reparadas",
+    "zy-enunciados-do-autor",
+    "zz-refutacoes"
+   ],
+   "lakefile_gerado": "import Lake\nopen Lake DSL\n\npackage mveiReconstruido\n\nrequire mathlib from git\n  \"https://github.com/leanprover-community/mathlib4\" @ \"v4.19.0\"\n\n@[default_target] lean_lib MveiReconstruido where\n  srcDir := \".\"\n  globs := #[.one `MillenniumRiemann, .submodules `MillenniumRiemann, .one `cross.lean.Riemann.IKernel.KernelDef, .one `cross.lean.Riemann.INumber, .one `cross.lean.Riemann.Zeros.Nontrivial, .submodules `formal, .one `lean.millennium.Riemann.CollapseComplex, .one `src.Riemann.Core.ZetaDef, .one `src.Riemann.IConstant.ICore, .one `src.Riemann.IKernel.KernelDef, .one `src.Sim.Bridges, .one `src.Sim.Numerics]\n",
+   "avulso": false,
+   "salvage": [
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 36,
+     "nome": "Collapse.CollapseComplex.toProduct_fromProduct",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 41: no goals to be solved",
+     "coluna": 2,
+     "trecho": "  ⟦e⟧xt <;> simp",
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; done) | (simp_all [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; done) | (unfold Collapse.CollapseComplex.toProduct Collapse.CollapseComplex.fromProduct; decide; done) | (unfold Collapse.CollapseComplex.toProduct Collapse.CollapseComplex.fromProduct; rfl; done) | (simp [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; omega; done) | (intros; simp only [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; omega; done) | (intros; simp_all [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; done) | (intro x; cases x <;> simp [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; done) | (constructor <;> simp [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; done) | (norm_num [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; done) | (intros; norm_num [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct] at *; done) | (simp [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; ring; done) | (unfold Collapse.CollapseComplex.toProduct Collapse.CollapseComplex.fromProduct; ring; done) | (simp [Collapse.CollapseComplex.toProduct, Collapse.CollapseComplex.fromProduct]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 42,
+     "nome": "Collapse.CollapseComplex.fromProduct_toProduct",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 47: no goals to be solved",
+     "coluna": 2,
+     "trecho": "  ⟦e⟧xt <;> simp",
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; done) | (simp_all [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; done) | (unfold Collapse.CollapseComplex.fromProduct Collapse.CollapseComplex.toProduct; decide; done) | (unfold Collapse.CollapseComplex.fromProduct Collapse.CollapseComplex.toProduct; rfl; done) | (simp [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; omega; done) | (intros; simp only [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; omega; done) | (intros; simp_all [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; done) | (intro x; cases x <;> simp [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; done) | (constructor <;> simp [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; done) | (norm_num [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; done) | (intros; norm_num [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct] at *; done) | (simp [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; ring; done) | (unfold Collapse.CollapseComplex.fromProduct Collapse.CollapseComplex.toProduct; ring; done) | (simp [Collapse.CollapseComplex.fromProduct, Collapse.CollapseComplex.toProduct]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 48,
+     "nome": "Collapse.CollapseComplex.toProduct_add",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 53,
+     "nome": "Collapse.CollapseComplex.toProduct_mul",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 58,
+     "nome": "Collapse.CollapseComplex.ring_isomorphism",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 81,
+     "nome": "Collapse.CollapseComplex.mul_inv_cancel",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 86,
+     "nome": "Collapse.CollapseComplex.inv_mul_cancel",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 101,
+     "nome": "Collapse.CollapseComplex.pureComplex_closed_add",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 109,
+     "nome": "Collapse.CollapseComplex.pureComplex_closed_mul",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 116,
+     "nome": "Collapse.CollapseComplex.pureComplex_has_zero",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 118: unsolved goals ⊢ indet 0 = 0",
+     "coluna": 43,
+     "trecho": "apseComplex) ∈ PureComplex := ⟦b⟧y",
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [Collapse.CollapseComplex.PureComplex]; done) | (simp_all [Collapse.CollapseComplex.PureComplex]; done) | (unfold Collapse.CollapseComplex.PureComplex; decide; done) | (unfold Collapse.CollapseComplex.PureComplex; rfl; done) | (simp [Collapse.CollapseComplex.PureComplex]; omega; done) | (intros; simp only [Collapse.CollapseComplex.PureComplex]; omega; done) | (intros; simp_all [Collapse.CollapseComplex.PureComplex]; done) | (intro x; cases x <;> simp [Collapse.CollapseComplex.PureComplex]; done) | (constructor <;> simp [Collapse.CollapseComplex.PureComplex]; done) | (norm_num [Collapse.CollapseComplex.PureComplex]; done) | (intros; norm_num [Collapse.CollapseComplex.PureComplex] at *; done) | (simp [Collapse.CollapseComplex.PureComplex]; ring; done) | (unfold Collapse.CollapseComplex.PureComplex; ring; done) | (simp [Collapse.CollapseComplex.PureComplex]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 120,
+     "nome": "Collapse.CollapseComplex.pureComplex_has_one",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 124,
+     "nome": "Collapse.CollapseComplex.pureIndet_closed_add",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 132,
+     "nome": "Collapse.CollapseComplex.pureIndet_has_zero",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 134: unsolved goals ⊢ re 0 = 0 ∧ im 0 = 0",
+     "coluna": 49,
+     "trecho": "mplex) ∈ PureIndeterminate := ⟦b⟧y",
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [Collapse.CollapseComplex.PureIndeterminate]; done) | (simp_all [Collapse.CollapseComplex.PureIndeterminate]; done) | (unfold Collapse.CollapseComplex.PureIndeterminate; decide; done) | (unfold Collapse.CollapseComplex.PureIndeterminate; rfl; done) | (simp [Collapse.CollapseComplex.PureIndeterminate]; omega; done) | (intros; simp only [Collapse.CollapseComplex.PureIndeterminate]; omega; done) | (intros; simp_all [Collapse.CollapseComplex.PureIndeterminate]; done) | (intro x; cases x <;> simp [Collapse.CollapseComplex.PureIndeterminate]; done) | (constructor <;> simp [Collapse.CollapseComplex.PureIndeterminate]; done) | (norm_num [Collapse.CollapseComplex.PureIndeterminate]; done) | (intros; norm_num [Collapse.CollapseComplex.PureIndeterminate] at *; done) | (simp [Collapse.CollapseComplex.PureIndeterminate]; ring; done) | (unfold Collapse.CollapseComplex.PureIndeterminate; ring; done) | (simp [Collapse.CollapseComplex.PureIndeterminate]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 136,
+     "nome": "Collapse.CollapseComplex.deltaI_image_eq_pureIndet",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 150,
+     "nome": "Collapse.CollapseComplex.kernel_deltaI_eq_pureComplex",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 158,
+     "nome": "Collapse.CollapseComplex.conj_pureComplex",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 164,
+     "nome": "Collapse.CollapseComplex.conj_pureIndet",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 170,
+     "nome": "Collapse.CollapseComplex.conj_mul_self",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 175,
+     "nome": "Collapse.CollapseComplex.normI_smul_nonneg",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 182,
+     "nome": "Collapse.CollapseComplex.normI_mul_le",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 192,
+     "nome": "Collapse.CollapseComplex.i_sq",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 199,
+     "nome": "Collapse.CollapseComplex.I_sq",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "MillenniumRiemann/Theorems.lean",
+     "linha": 203,
+     "nome": "Collapse.CollapseComplex.i_mul_I",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "cross/lean/AnomalousZeros.lean",
+     "linha": 260,
+     "nome": "Millennium.Riemann.Anomalous.Theorems.critical_zero_no_I_contribution",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "cross/lean/AnomalousZeros.lean",
+     "linha": 268,
+     "nome": "Millennium.Riemann.Anomalous.Theorems.anomalous_I_contribution",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "cross/lean/AnomalousZeros.lean",
+     "linha": 276,
+     "nome": "Millennium.Riemann.Anomalous.Theorems.collapse_at_I_one",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Collapse/Constants.lean",
+     "linha": 34,
+     "nome": "Riemann.Collapse.no_anomalous_from_I_ne_one",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Collapse.IConstant"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.IKernel.KernelDef",
+      "Riemann.INumber",
+      "Riemann.Zeros.Anomalous",
+      "Riemann.Zeros.CriticalLine"
+     ],
+     "erro": "linha 40: invalid constructor ⟨...⟩, expected type must be an inductive type False → False",
+     "coluna": 8,
+     "trecho": "  intro ⟦⟨⟧z, _⟩",
+     "motivo": "importa Riemann.IKernel.KernelDef, Riemann.INumber, Riemann.Zeros.Anomalous, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Collapse/Constants.lean",
+     "linha": 61,
+     "nome": "Riemann.Collapse.RH_from_I_ne_one",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Collapse.IConstant"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.IKernel.KernelDef",
+      "Riemann.INumber",
+      "Riemann.Zeros.Anomalous",
+      "Riemann.Zeros.CriticalLine"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/INumber.lean",
+     "linha": 85,
+     "nome": "Riemann.INumber.collapse_add_left",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "cross/lean/Riemann/INumber.lean",
+     "linha": 89,
+     "nome": "Riemann.INumber.collapse_add_right",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "cross/lean/Riemann/INumber.lean",
+     "linha": 92,
+     "nome": "Riemann.INumber.collapse_mul_left",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "cross/lean/Riemann/INumber.lean",
+     "linha": 96,
+     "nome": "Riemann.INumber.collapse_mul_right",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "cross/lean/Riemann/INumber.lean",
+     "linha": 99,
+     "nome": "Riemann.INumber.add_comm",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "cross/lean/Riemann/INumber.lean",
+     "linha": 104,
+     "nome": "Riemann.INumber.mul_comm",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "cross/lean/Riemann/INumber.lean",
+     "linha": 109,
+     "nome": "Riemann.INumber.add_zero",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "cross/lean/Riemann/INumber.lean",
+     "linha": 113,
+     "nome": "Riemann.INumber.mul_one",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Zeros/Anomalous.lean",
+     "linha": 21,
+     "nome": "Riemann.Zeros.anomalous_zero_off_line",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Zeros.CriticalLine"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Zeros/Anomalous.lean",
+     "linha": 29,
+     "nome": "Riemann.Zeros.anomalous_zero_is_anomalous",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Zeros.CriticalLine"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Zeros/Anomalous.lean",
+     "linha": 35,
+     "nome": "Riemann.Zeros.anomalous_zero_distance_pos",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Zeros.CriticalLine"
+     ],
+     "erro": "linha 41: type mismatch abs_pos.mpr (sub_ne_zero.mpr z.off_line) has type 0 < |z.s.re - 1 / 2| : Prop but is expected to have type ¬z.s.re - 2⁻¹ = 0 : Prop",
+     "coluna": 2,
+     "trecho": "  ⟦e⟧xact abs_pos.mpr (sub_ne_zero",
+     "motivo": "importa Riemann.Zeros.CriticalLine, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Zeros/Anomalous.lean",
+     "linha": 42,
+     "nome": "Riemann.Zeros.anomalous_zero_side",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Zeros.CriticalLine"
+     ],
+     "erro": "linha 47: omega could not prove the goal: No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by cons",
+     "coluna": 2,
+     "trecho": "  ⟦o⟧mega",
+     "motivo": "importa Riemann.Zeros.CriticalLine, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Zeros/Anomalous.lean",
+     "linha": 56,
+     "nome": "Riemann.Zeros.anomalous_left_or_right",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Zeros.CriticalLine"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Zeros/CriticalLine.lean",
+     "linha": 20,
+     "nome": "Riemann.Zeros.critical_zero_on_line",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Zeros/CriticalLine.lean",
+     "linha": 28,
+     "nome": "Riemann.Zeros.critical_zero_is_critical",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "cross/lean/Riemann/Zeros/CriticalLine.lean",
+     "linha": 34,
+     "nome": "Riemann.Zeros.critical_zero_distance",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/MVEI_Refutacoes.lean",
+     "linha": 8,
+     "nome": "MVEI.Refutacoes.collapse_mul_assoc_falso",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/MVEI_Refutacoes_HorizonComplex.lean",
+     "linha": 8,
+     "nome": "MVEI.Refutacoes.horizon_mul_assoc_falso",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/Assumptions.lean",
+     "linha": 65,
+     "nome": "Millennium.Riemann.CollapseProof.all_assumptions_stated",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.CollapseProof.CC_consistent",
+      "Millennium.Riemann.CollapseProof.Delta_preserves",
+      "Millennium.Riemann.CollapseProof.I_well_defined",
+      "Millennium.Riemann.CollapseProof.zeta_extends",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "erro": "linha 67: unsolved goals h1 : True h2 : 𝕀.indet = 1 ∧ 𝕀.re = 0 ∧ 𝕀.im = 0 h3 : ∀ (s : CollapseComplex), ∃ z, zeta s = z h4 : ∀ (s : CollapseComplex), zeta s = zero → zeta (Δ s) = zero ⊢ True",
+     "coluna": 41,
+     "trecho": "_assumptions_stated : True := ⟦b⟧y",
+     "motivo": "importa Millennium.Riemann.Core.CriticalStrip, Millennium.Riemann.IConstant.DeltaCollapse, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 22,
+     "nome": "Millennium.Riemann.CollapseProof.symbolicRiemannHypothesis",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.CollapseProof.ICollapseLogic",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 43,
+     "nome": "Millennium.Riemann.CollapseProof.RH_explicit",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.CollapseProof.ICollapseLogic",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "erro": "linha 51: invalid constructor ⟨...⟩, insufficient number of arguments, constructs 'Eq.refl' does not have explicit fields, but #3 provided",
+     "coluna": 14,
+     "trecho": "  exact hRH s ⟦⟨⟧hz, hpos, hlt⟩",
+     "motivo": "importa Millennium.Riemann.CollapseProof.Assumptions, Millennium.Riemann.CollapseProof.ICollapseLogic, Millennium.Riemann.Core.CriticalStrip, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 52,
+     "nome": "Millennium.Riemann.CollapseProof.critical_strip_implies_critical_line",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.CollapseProof.ICollapseLogic",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "erro": "linha 59: type mismatch RH_explicit s hz h.left h.right has type s.re = 1 / 2 : Prop but is expected to have type s.re = 2⁻¹ : Prop",
+     "coluna": 2,
+     "trecho": "  ⟦e⟧xact RH_explicit s hz h.1 h.2",
+     "motivo": "importa Millennium.Riemann.CollapseProof.Assumptions, Millennium.Riemann.CollapseProof.ICollapseLogic, Millennium.Riemann.Core.CriticalStrip, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 60,
+     "nome": "Millennium.Riemann.CollapseProof.no_zeros_left_strip",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.CollapseProof.ICollapseLogic",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 67,
+     "nome": "Millennium.Riemann.CollapseProof.no_zeros_right_strip",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.CollapseProof.ICollapseLogic",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 74,
+     "nome": "Millennium.Riemann.CollapseProof.no_exceptional_zeros",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.CollapseProof.ICollapseLogic",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 83,
+     "nome": "Millennium.Riemann.CollapseProof.symbolic_proof_summary",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.CollapseProof.ICollapseLogic",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/ICollapseLogic.lean",
+     "linha": 31,
+     "nome": "Millennium.Riemann.CollapseProof.not_RH_implies_exceptional",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "erro": "linha 41: application type mismatch ⟨hstrip.right, hne⟩ argument hne has type ¬s.re = 2⁻¹ : Prop but is expected to have type s.re ≠ 1 / 2 : Prop",
+     "coluna": 33,
+     "trecho": "xact ⟨hz, hstrip.1, hstrip.2, ⟦h⟧ne⟩",
+     "motivo": "importa Millennium.Riemann.CollapseProof.Assumptions, Millennium.Riemann.Core.CriticalStrip, Millennium.Riemann.IConstant.DeltaCollapse, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/ICollapseLogic.lean",
+     "linha": 46,
+     "nome": "Millennium.Riemann.CollapseProof.singularity_positive",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "erro": "linha 51: type mismatch abs_pos.mpr (sub_ne_zero.mpr ez.not_critical) has type 0 < |ez.location.re - 1 / 2| : Prop but is expected to have type ¬ez.location.re - 2⁻¹ = 0 : Prop",
+     "coluna": 2,
+     "trecho": "  ⟦e⟧xact abs_pos.mpr (sub_ne_zero",
+     "motivo": "importa Millennium.Riemann.CollapseProof.Assumptions, Millennium.Riemann.Core.CriticalStrip, Millennium.Riemann.IConstant.DeltaCollapse, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/ICollapseLogic.lean",
+     "linha": 77,
+     "nome": "Millennium.Riemann.CollapseProof.I_times_zero_ne_one",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "erro": "linha 79: unsolved goals h : 𝕀 * zero = one h1 : ({ re := 0, im := 0, indet := 1 } * { re := 0, im := 0, indet := 0 }).re = 1 ⊢ False",
+     "coluna": 48,
+     "trecho": "ro_ne_one : 𝕀 * zero ≠ one := ⟦b⟧y",
+     "motivo": "importa Millennium.Riemann.CollapseProof.Assumptions, Millennium.Riemann.Core.CriticalStrip, Millennium.Riemann.IConstant.DeltaCollapse, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/ICollapseLogic.lean",
+     "linha": 83,
+     "nome": "Millennium.Riemann.CollapseProof.I_collapse_contradiction",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "erro": "linha 86: unsolved goals ez : ExceptionalZero h✝ : True ⊢ False",
+     "coluna": 44,
+     "trecho": "ptionalZero, True) → False := ⟦b⟧y",
+     "motivo": "importa Millennium.Riemann.CollapseProof.Assumptions, Millennium.Riemann.Core.CriticalStrip, Millennium.Riemann.IConstant.DeltaCollapse, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/ICollapseLogic.lean",
+     "linha": 96,
+     "nome": "Millennium.Riemann.CollapseProof.I_collapse_alternative",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/CollapseProof/ICollapseLogic.lean",
+     "linha": 104,
+     "nome": "Millennium.Riemann.CollapseProof.not_RH_contradiction",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.CollapseProof.Assumptions",
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Core/ClassicalZeros.lean",
+     "linha": 37,
+     "nome": "Millennium.Riemann.Core.trivial_zero_locations",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Core/CriticalStrip.lean",
+     "linha": 30,
+     "nome": "Millennium.Riemann.Core.critical_line_in_strip",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Core/CriticalStrip.lean",
+     "linha": 44,
+     "nome": "Millennium.Riemann.Core.functional_symmetry",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 49: linarith failed to find a contradiction case mp.left.h s : CollapseComplex h1 : 0 < s.re h2 : s.re < 2⁻¹ a✝ : 2⁻¹ ≥ ({ re := 1, im := 0, indet := 0 } - s).re ⊢ False failed",
+     "coluna": 53,
+     "trecho": " ⟨h1, h2⟩ <;> constructor <;> ⟦l⟧inarith",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Core/CriticalStrip.lean",
+     "linha": 54,
+     "nome": "Millennium.Riemann.Core.on_critical_line_iff",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 57: unsolved goals s : CollapseComplex ⊢ s.re = 2⁻¹ ↔ s.re - 2⁻¹ = 0",
+     "coluna": 58,
+     "trecho": "e_from_critical_line s = 0 := ⟦b⟧y",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Core/CriticalStrip.lean",
+     "linha": 59,
+     "nome": "Millennium.Riemann.Core.distance_symmetric",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 65: simp made no progress",
+     "coluna": 2,
+     "trecho": "  ⟦s⟧imp [abs_sub_comm]",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Core/FunctionalEquation.lean",
+     "linha": 45,
+     "nome": "Millennium.Riemann.Core.reflection_symmetry",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.functional_equation",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Core/FunctionalEquation.lean",
+     "linha": 55,
+     "nome": "Millennium.Riemann.Core.functional_eq_preserves_strip",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Examples.lean",
+     "linha": 134,
+     "nome": "Millennium.Riemann.Examples.Transitions.large_transitions",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.ExtendedZeta"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Examples.lean",
+     "linha": 175,
+     "nome": "Millennium.Riemann.Examples.OperatorExamples.operators_increase",
+     "status": "fechado",
+     "axioms": [
+      "propext"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.ExtendedZeta"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Examples.lean",
+     "linha": 212,
+     "nome": "Millennium.Riemann.Examples.ZetaExamples.critical_point_is_critical",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.ExtendedZeta"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/ExtendedZeta.lean",
+     "linha": 129,
+     "nome": "Millennium.Riemann.hierarchy_complete",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/ExtendedZeta.lean",
+     "linha": 140,
+     "nome": "Millennium.Riemann.zeta_universal_preserves_level",
+     "status": "erro",
+     "axioms": [],
+     "erro": "linha 145: type mismatch n.promote has type UniversalNumber : Type but is expected to have type NumericalLevel : Type",
+     "coluna": 30,
+     "trecho": "    level (zetaUniversal n) = ⟦p⟧romote n |> level := by",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/ExtendedZeta.lean",
+     "linha": 287,
+     "nome": "Millennium.Riemann.derivative_integral_equality",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "erro": "linha 293: no goals to be solved",
+     "coluna": 2,
+     "trecho": "  ⟦t⟧rivial",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 174,
+     "nome": "Millennium.Riemann.FormalAxioms.L1_phases_disjoint",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 191,
+     "nome": "Millennium.Riemann.FormalAxioms.L2_phase_completeness",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 204,
+     "nome": "Millennium.Riemann.FormalAxioms.L3_Phi_on_critical",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "erro": "linha 208: invalid field 'abs', the environment does not contain 'Real.abs' 1 - z.indet has type ℝ",
+     "coluna": 25,
+     "trecho": "  D11_Phi z = z.im ^ 2 * ⟦(⟧1 - z.indet).abs := by",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, Millennium.Riemann.NumericTransitions, Millennium.Riemann.RefutationComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 213,
+     "nome": "Millennium.Riemann.FormalAxioms.L4_Phi_zero",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "erro": "linha 222: no goals to be solved",
+     "coluna": 2,
+     "trecho": "  ⟦s⟧imp [sub_self]",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, Millennium.Riemann.NumericTransitions, Millennium.Riemann.RefutationComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 223,
+     "nome": "Millennium.Riemann.FormalAxioms.L5_strip_bounds",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 228,
+     "nome": "Millennium.Riemann.FormalAxioms.L6_line_in_strip",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "erro": "linha 236: unsolved goals case left z : CollapseComplex h : z.re = criticalLineValue ⊢ 0 < criticalLineValue",
+     "coluna": 2,
+     "trecho": "  ⟦·⟧ norm_num",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, Millennium.Riemann.NumericTransitions, Millennium.Riemann.RefutationComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 238,
+     "nome": "Millennium.Riemann.FormalAxioms.L7_trivial_outside",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 252,
+     "nome": "Millennium.Riemann.FormalAxioms.L8_nontrivial_in_strip",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 257,
+     "nome": "Millennium.Riemann.FormalAxioms.L9_I_idempotent",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "erro": "linha 264: tactic 'constructor' failed, no applicable constructor found ⊢ { re := 0, im := 0, indet := 1 } * { re := 0, im := 0, indet := 1 } = { re := 0, im := 0, indet := 1 }",
+     "coluna": 2,
+     "trecho": "  ⟦c⟧onstructor; ring",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, Millennium.Riemann.NumericTransitions, Millennium.Riemann.RefutationComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/FormalAxioms.lean",
+     "linha": 397,
+     "nome": "Millennium.Riemann.FormalAxioms.C5_classification_complete",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex",
+      "Millennium.Riemann.TwoPhaseTheorem"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/HorizonComplex.lean",
+     "linha": 165,
+     "nome": "Millennium.Riemann.HorizonComplex.add_assoc",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/HorizonComplex.lean",
+     "linha": 172,
+     "nome": "Millennium.Riemann.HorizonComplex.add_comm",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/HorizonComplex.lean",
+     "linha": 177,
+     "nome": "Millennium.Riemann.HorizonComplex.zero_add",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/HorizonComplex.lean",
+     "linha": 184,
+     "nome": "Millennium.Riemann.HorizonComplex.mul_assoc",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 187: simp made no progress",
+     "coluna": 2,
+     "trecho": "  ⟦s⟧imp [mul, Mul.mul]",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/HorizonComplex.lean",
+     "linha": 192,
+     "nome": "Millennium.Riemann.HorizonComplex.mul_comm",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/HorizonComplex.lean",
+     "linha": 197,
+     "nome": "Millennium.Riemann.HorizonComplex.one_mul",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/HorizonComplex.lean",
+     "linha": 204,
+     "nome": "Millennium.Riemann.HorizonComplex.left_distrib",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/HorizonComplex.lean",
+     "linha": 210,
+     "nome": "Millennium.Riemann.HorizonComplex.H_components",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/HorizonComplex.lean",
+     "linha": 214,
+     "nome": "Millennium.Riemann.HorizonComplex.ofCollapseComplex_add",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 28,
+     "nome": "Millennium.Riemann.IConstant.Delta_projects",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 33,
+     "nome": "Millennium.Riemann.IConstant.Delta_preserves_im",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 38,
+     "nome": "Millennium.Riemann.IConstant.Delta_deviation",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 44,
+     "nome": "Millennium.Riemann.IConstant.Delta_idempotent",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "erro": "linha 50: no goals to be solved",
+     "coluna": 2,
+     "trecho": "  ⟦r⟧ing",
+     "motivo": "importa Millennium.Riemann.Core.CriticalStrip, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 51,
+     "nome": "Millennium.Riemann.IConstant.Delta_critical_line",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 61,
+     "nome": "Millennium.Riemann.IConstant.vertical_symmetry",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta",
+      "Millennium.Riemann.IConstant.Delta_preserves_zeros"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 75,
+     "nome": "Millennium.Riemann.IConstant.collapse_distance_zero_iff",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 80,
+     "nome": "Millennium.Riemann.IConstant.Delta_zero_distance",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 90,
+     "nome": "Millennium.Riemann.IConstant.collapse_equiv_iff",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip"
+     ],
+     "erro": "linha 95: tactic 'constructor' failed, target is not an inductive datatype s t : CollapseComplex ⊢ s.im = t.im → s.indet + (s.re - 2⁻¹) = t.indet + (t.re - 2⁻¹)",
+     "coluna": 2,
+     "trecho": "  ⟦c⟧onstructor",
+     "motivo": "importa Millennium.Riemann.Core.CriticalStrip, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 23,
+     "nome": "Millennium.Riemann.IConstant.I_real_zero",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 26,
+     "nome": "Millennium.Riemann.IConstant.I_imag_zero",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 29,
+     "nome": "Millennium.Riemann.IConstant.I_indet_one",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 32,
+     "nome": "Millennium.Riemann.IConstant.I_squared",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 38,
+     "nome": "Millennium.Riemann.IConstant.I_times_zero",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 44,
+     "nome": "Millennium.Riemann.IConstant.zero_times_I",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 50,
+     "nome": "Millennium.Riemann.IConstant.I_times_one",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 56,
+     "nome": "Millennium.Riemann.IConstant.one_times_I",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 62,
+     "nome": "Millennium.Riemann.IConstant.I_ne_zero",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 68,
+     "nome": "Millennium.Riemann.IConstant.I_ne_one",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 81,
+     "nome": "Millennium.Riemann.IConstant.I_is_pure",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 89,
+     "nome": "Millennium.Riemann.IConstant.scaleI_one",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IConstant/ICore.lean",
+     "linha": 93,
+     "nome": "Millennium.Riemann.IConstant.scaleI_zero",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IKernel/KernelDef.lean",
+     "linha": 31,
+     "nome": "Millennium.Riemann.IKernel.kernel_at_zero",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IKernel/KernelDef.lean",
+     "linha": 55,
+     "nome": "Millennium.Riemann.IKernel.kernel_pure_I",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IKernel/ZetaIntegralEq.lean",
+     "linha": 28,
+     "nome": "Millennium.Riemann.IKernel.zero_integral_characterization",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta",
+      "Millennium.Riemann.IKernel.zeta_integral_rep"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.IConstant.IRegularization"
+     ],
+     "erro": "linha 34: tactic 'rewrite' failed, did not find instance of the pattern in the target expression ITransform (fun t => { re := 1, im := 0, indet := 0 }) s case mp s : CollapseComplex hz : zeta s = zero ⊢ ITransform (fun x => one) s = zero",
+     "coluna": 8,
+     "trecho": "    rw [⟦←⟧ zeta_integral_rep s] at hz",
+     "motivo": "importa Millennium.Riemann.IConstant.IRegularization, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/IKernel/ZetaIntegralEq.lean",
+     "linha": 68,
+     "nome": "Millennium.Riemann.IKernel.functional_eq_from_integral",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.IConstant.IRegularization"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/NumericalHierarchy.lean",
+     "linha": 350,
+     "nome": "Millennium.Riemann.HierarchyTheorems.operators_monotone",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/NumericalHierarchy.lean",
+     "linha": 409,
+     "nome": "Millennium.Riemann.real_subset_complex",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/NumericalHierarchy.lean",
+     "linha": 414,
+     "nome": "Millennium.Riemann.complex_subset_CC",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/NumericalHierarchy.lean",
+     "linha": 495,
+     "nome": "Millennium.Riemann.number_hierarchy",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 206,
+     "nome": "Millennium.Riemann.RefutationComplex.add_assoc",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "erro": "linha 211: simp made no progress",
+     "coluna": 2,
+     "trecho": "  ⟦s⟧imp [add, Add.add]",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 217,
+     "nome": "Millennium.Riemann.RefutationComplex.add_comm",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "erro": "linha 220: simp made no progress",
+     "coluna": 2,
+     "trecho": "  ⟦s⟧imp [add, Add.add]",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 226,
+     "nome": "Millennium.Riemann.RefutationComplex.zero_add",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "erro": "linha 229: simp made no progress",
+     "coluna": 2,
+     "trecho": "  ⟦s⟧imp [add, Add.add, zero, Zero",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 235,
+     "nome": "Millennium.Riemann.RefutationComplex.mul_comm",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "erro": "linha 238: simp made no progress",
+     "coluna": 2,
+     "trecho": "  ⟦s⟧imp [mul, Mul.mul]",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 244,
+     "nome": "Millennium.Riemann.RefutationComplex.one_mul",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "erro": "linha 247: simp made no progress",
+     "coluna": 2,
+     "trecho": "  ⟦s⟧imp [mul, Mul.mul, one, One.o",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 253,
+     "nome": "Millennium.Riemann.RefutationComplex.R_components",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 257,
+     "nome": "Millennium.Riemann.RefutationComplex.R_squared",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "erro": "linha 261: tactic 'constructor' failed, no applicable constructor found ⊢ { re := 0, im := 0, indet := 0, horizon := 0, refutation := 1 } * { re := 0, im := 0, indet := 0, horizon := 0, refutation := 1 } = { re := Real.neg✝ 0, im := Real.neg✝ 0, indet",
+     "coluna": 2,
+     "trecho": "  ⟦c⟧onstructor; ring",
+     "motivo": "importa Millennium.Riemann.HorizonComplex, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 266,
+     "nome": "Millennium.Riemann.RefutationComplex.collapse_idempotent",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 271,
+     "nome": "Millennium.Riemann.RefutationComplex.refute_refute",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/RefutationComplex.lean",
+     "linha": 277,
+     "nome": "Millennium.Riemann.RefutationComplex.synthesize_no_refutation",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/SymbolicZeta.lean",
+     "linha": 137,
+     "nome": "Millennium.Riemann.symbolicRH_statement",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.zetaSymbolic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/SymbolicZeta.lean",
+     "linha": 147,
+     "nome": "Millennium.Riemann.functional_equation_symmetry",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.chiSymbolic",
+      "Millennium.Riemann.symbolicFunctionalEquation",
+      "Millennium.Riemann.zetaSymbolic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/TwoPhaseTheorem.lean",
+     "linha": 261,
+     "nome": "Millennium.Riemann.TwoPhaseTheorem.L5_phases_exclusive",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/TwoPhaseTheorem.lean",
+     "linha": 273,
+     "nome": "Millennium.Riemann.TwoPhaseTheorem.L6_exactly_one_phase",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.HorizonComplex",
+      "Millennium.Riemann.NumericTransitions",
+      "Millennium.Riemann.RefutationComplex"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Nontrivial.lean",
+     "linha": 66,
+     "nome": "Millennium.Riemann.Zeros.DeltaCollapse_preserves_im",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Nontrivial.lean",
+     "linha": 71,
+     "nome": "Millennium.Riemann.Zeros.DeltaCollapse_critical_line",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Nontrivial.lean",
+     "linha": 76,
+     "nome": "Millennium.Riemann.Zeros.DeltaCollapse_idempotent",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 82: no goals to be solved",
+     "coluna": 2,
+     "trecho": "  ⟦c⟧onstructor",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     },
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [Millennium.Riemann.Zeros.DeltaCollapse]; done) | (simp_all [Millennium.Riemann.Zeros.DeltaCollapse]; done) | (unfold Millennium.Riemann.Zeros.DeltaCollapse; decide; done) | (unfold Millennium.Riemann.Zeros.DeltaCollapse; rfl; done) | (simp [Millennium.Riemann.Zeros.DeltaCollapse]; omega; done) | (intros; simp only [Millennium.Riemann.Zeros.DeltaCollapse]; omega; done) | (intros; simp_all [Millennium.Riemann.Zeros.DeltaCollapse]; done) | (intro x; cases x <;> simp [Millennium.Riemann.Zeros.DeltaCollapse]; done) | (constructor <;> simp [Millennium.Riemann.Zeros.DeltaCollapse]; done) | (norm_num [Millennium.Riemann.Zeros.DeltaCollapse]; done) | (intros; norm_num [Millennium.Riemann.Zeros.DeltaCollapse] at *; done) | (simp [Millennium.Riemann.Zeros.DeltaCollapse]; ring; done) | (unfold Millennium.Riemann.Zeros.DeltaCollapse; ring; done) | (simp [Millennium.Riemann.Zeros.DeltaCollapse]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Nontrivial.lean",
+     "linha": 149,
+     "nome": "Millennium.Riemann.Zeros.I_collapse_contradiction",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.zetaSymbolic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Nontrivial.lean",
+     "linha": 166,
+     "nome": "Millennium.Riemann.Zeros.symbolic_RH_via_I_collapse",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.zetaSymbolic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Nontrivial.lean",
+     "linha": 197,
+     "nome": "Millennium.Riemann.Zeros.vertical_symmetry_from_Delta",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.zetaSymbolic",
+      "Millennium.Riemann.Zeros.DeltaCollapse_preserves_zeros"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Nontrivial.lean",
+     "linha": 213,
+     "nome": "Millennium.Riemann.Zeros.zeros_satisfy_integral_equation",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.zetaSymbolic"
+     ],
+     "erro": "linha 220: type mismatch zero has type CollapseComplex : Type but is expected to have type zetaSymbolic s = I_operator (fun x => zero) s : Prop",
+     "coluna": 54,
+     "trecho": "a_integral_representation s = ⟦z⟧ero := by",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Symmetry.lean",
+     "linha": 37,
+     "nome": "Millennium.Riemann.Zeros.reflect_imaginary",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse",
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "erro": "linha 40: unsolved goals ρ : ZetaZero ⊢ ({ re := 1, im := 0, indet := 0 } - ρ.location).im = -ρ.imagPart",
+     "coluna": 38,
+     "trecho": "ctZero ρ).im = -ρ.imagPart := ⟦b⟧y",
+     "motivo": "importa Millennium.Riemann.Core.CriticalStrip, Millennium.Riemann.IConstant.DeltaCollapse, Millennium.Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Symmetry.lean",
+     "linha": 43,
+     "nome": "Millennium.Riemann.Zeros.reflect_swaps_sides",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse",
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "erro": "linha 46: unsolved goals ρ : ZetaZero ⊢ ({ re := 1, im := 0, indet := 0 } - ρ.location).re = 1 - ρ.realPart",
+     "coluna": 41,
+     "trecho": "ero ρ).re = 1 - ρ.realPart := ⟦b⟧y",
+     "motivo": "importa Millennium.Riemann.Core.CriticalStrip, Millennium.Riemann.IConstant.DeltaCollapse, Millennium.Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Symmetry.lean",
+     "linha": 48,
+     "nome": "Millennium.Riemann.Zeros.critical_line_fixed_point",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse",
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "erro": "linha 51: unsolved goals ρ : ZetaZero h : ρ.realPart = 1 / 2 ⊢ ({ re := 1, im := 0, indet := 0 } - ρ.location).re = 1 / 2",
+     "coluna": 37,
+     "trecho": "ectZero ρ).re = ρ.realPart := ⟦b⟧y",
+     "motivo": "importa Millennium.Riemann.Core.CriticalStrip, Millennium.Riemann.IConstant.DeltaCollapse, Millennium.Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Symmetry.lean",
+     "linha": 72,
+     "nome": "Millennium.Riemann.Zeros.critical_orbit_size",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse",
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Symmetry.lean",
+     "linha": 76,
+     "nome": "Millennium.Riemann.Zeros.generic_orbit_size",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse",
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Symmetry.lean",
+     "linha": 80,
+     "nome": "Millennium.Riemann.Zeros.Delta_unifies_orbit",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Millennium.Riemann.Core.zeta"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse",
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Symmetry.lean",
+     "linha": 87,
+     "nome": "Millennium.Riemann.Zeros.vertical_strip_symmetry",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Core.CriticalStrip",
+      "Millennium.Riemann.IConstant.DeltaCollapse",
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Trivial.lean",
+     "linha": 30,
+     "nome": "Millennium.Riemann.Zeros.trivial_real_axis",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Trivial.lean",
+     "linha": 35,
+     "nome": "Millennium.Riemann.Zeros.trivial_negative",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Trivial.lean",
+     "linha": 42,
+     "nome": "Millennium.Riemann.Zeros.trivial_infinite",
+     "status": "fechado",
+     "axioms": [],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Trivial.lean",
+     "linha": 54,
+     "nome": "Millennium.Riemann.Zeros.trivial_mechanism",
+     "status": "fechado",
+     "axioms": [],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "lean/millennium/Riemann/Zeros/Trivial.lean",
+     "linha": 58,
+     "nome": "Millennium.Riemann.Zeros.trivial_spacing",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Millennium.Riemann.Zeros.Basic"
+     ],
+     "ponte_de_modulo": {
+      "Millennium.Riemann.CollapseComplex": "mesmo arquivo que lean.millennium.Riemann.CollapseComplex"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/Assumptions.lean",
+     "linha": 34,
+     "nome": "Riemann.CollapseProof.collapse_law_critical_line",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.CollapseProof.collapse_law",
+      "Riemann.Core.zetaClassical",
+      "Riemann.IConstant.I"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 37: function expected at onCriticalLine term has type ?m.247",
+     "coluna": 26,
+     "trecho": "  (∃ z : NontrivialZero, ¬⟦o⟧nCriticalLine z.s) → I = one ",
+     "motivo": "importa Riemann.Core.ZetaDef, Riemann.IConstant.ICore, Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/Assumptions.lean",
+     "linha": 41,
+     "nome": "Riemann.CollapseProof.collapse_law_contrapositive",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.IConstant.I"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 18,
+     "nome": "Riemann.CollapseProof.RH_by_I_collapse",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.IConstant.I",
+      "Riemann.IConstant.I_ne_one"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.CollapseProof.Assumptions",
+      "Riemann.CollapseProof.ICollapseLogic",
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 32: unknown identifier 'one'",
+     "coluna": 24,
+     "trecho": "  have h_I_eq_one : I = ⟦o⟧ne := not_RH_implies_I_eq_one",
+     "motivo": "importa Riemann.CollapseProof.Assumptions, Riemann.CollapseProof.ICollapseLogic, Riemann.Core.ZetaDef, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 36,
+     "nome": "Riemann.CollapseProof.RH_by_I_collapse_contrapositive",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.IConstant.I",
+      "Riemann.IConstant.I_ne_one"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.CollapseProof.Assumptions",
+      "Riemann.CollapseProof.ICollapseLogic",
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 40,
+     "nome": "Riemann.CollapseProof.riemann_hypothesis",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.CollapseProof.Assumptions",
+      "Riemann.CollapseProof.ICollapseLogic",
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 43: type mismatch RH_by_I_collapse has type RH : Prop but is expected to have type RiemannHypothesis : Prop",
+     "coluna": 2,
+     "trecho": "  ⟦e⟧xact RH_by_I_collapse",
+     "motivo": "importa Riemann.CollapseProof.Assumptions, Riemann.CollapseProof.ICollapseLogic, Riemann.Core.ZetaDef, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 44,
+     "nome": "Riemann.CollapseProof.all_nontrivial_zeros_on_critical_line",
+     "status": "nao_alcancado",
+     "axioms": [],
+     "dependencia_com_sorry": [
+      "Riemann.CollapseProof.Assumptions",
+      "Riemann.CollapseProof.ICollapseLogic",
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 47: function expected at onCriticalLine term has type ?m.12",
+     "coluna": 24,
+     "trecho": "  ∀ z : NontrivialZero, ⟦o⟧nCriticalLine z.s := by",
+     "motivo": "importa Riemann.CollapseProof.Assumptions, Riemann.CollapseProof.ICollapseLogic, Riemann.Core.ZetaDef, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 49,
+     "nome": "Riemann.CollapseProof.no_nontrivial_zero_off_critical_line",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical",
+      "Riemann.IConstant.I",
+      "Riemann.IConstant.I_ne_one"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.CollapseProof.Assumptions",
+      "Riemann.CollapseProof.ICollapseLogic",
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 52: function expected at onCriticalLine term has type ?m.193",
+     "coluna": 26,
+     "trecho": "  ¬∃ z : NontrivialZero, ¬⟦o⟧nCriticalLine z.s := by",
+     "motivo": "importa Riemann.CollapseProof.Assumptions, Riemann.CollapseProof.ICollapseLogic, Riemann.Core.ZetaDef, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/Contradiction.lean",
+     "linha": 56,
+     "nome": "Riemann.CollapseProof.all_nontrivial_zeros_real_part_half",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.CollapseProof.Assumptions",
+      "Riemann.CollapseProof.ICollapseLogic",
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 59: unsolved goals z : NontrivialZero ⊢ z.s.re = 1 / 2",
+     "coluna": 40,
+     "trecho": "ntrivialZero, z.s.re = 1/2 := ⟦b⟧y",
+     "motivo": "importa Riemann.CollapseProof.Assumptions, Riemann.CollapseProof.ICollapseLogic, Riemann.Core.ZetaDef, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/ICollapseLogic.lean",
+     "linha": 19,
+     "nome": "Riemann.CollapseProof.not_RH_means_exists_off_line",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.CollapseProof.Assumptions",
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 22: function expected at onCriticalLine term has type ?m.9",
+     "coluna": 31,
+     "trecho": " ¬RH → ∃ z : NontrivialZero, ¬⟦o⟧nCriticalLine z.s := by",
+     "motivo": "importa Riemann.CollapseProof.Assumptions, Riemann.Core.ZetaDef, Riemann.IConstant.ICore, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/ICollapseLogic.lean",
+     "linha": 27,
+     "nome": "Riemann.CollapseProof.not_RH_implies_I_eq_one",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.IConstant.I"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.CollapseProof.Assumptions",
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 29: unsolved goals one : ℂ h_not_RH : ¬RH ⊢ I = one",
+     "coluna": 51,
+     "trecho": "s_I_eq_one : ¬RH → I = one := ⟦b⟧y",
+     "motivo": "importa Riemann.CollapseProof.Assumptions, Riemann.Core.ZetaDef, Riemann.IConstant.ICore, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/CollapseProof/ICollapseLogic.lean",
+     "linha": 35,
+     "nome": "Riemann.CollapseProof.not_RH_implies_I_eq_one_direct",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.CollapseProof.collapse_law",
+      "Riemann.Core.zetaClassical",
+      "Riemann.IConstant.I"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.CollapseProof.Assumptions",
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/Core/CriticalStrip.lean",
+     "linha": 32,
+     "nome": "Riemann.Core.criticalLineSymmetry",
+     "status": "fechado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/Core/FunctionalEquation.lean",
+     "linha": 28,
+     "nome": "Riemann.Core.reflectionSymmetry",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/Core/FunctionalEquation.lean",
+     "linha": 37,
+     "nome": "Riemann.Core.zeroPairs",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef"
+     ],
+     "erro": "linha 40: unknown constant 'Complex.conj'",
+     "coluna": 47,
+     "trecho": "o (1 - s) ∨ isNontrivialZero (⟦C⟧omplex.conj s) := by",
+     "motivo": "importa Riemann.Core.ZetaDef, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "src/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 26,
+     "nome": "Riemann.IConstant.noAnomalousFromI",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical",
+      "Riemann.IConstant.I",
+      "Riemann.IConstant.deltaCollapse"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.IConstant.IRegularization"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 32,
+     "nome": "Riemann.IConstant.symmetryFromI",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.nontrivialInStrip",
+      "Riemann.Core.zetaClassical",
+      "Riemann.IConstant.I",
+      "Riemann.IConstant.deltaCollapse"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.IConstant.IRegularization"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/IConstant/DeltaCollapse.lean",
+     "linha": 60,
+     "nome": "Riemann.IConstant.collapseFromAnomalous",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical",
+      "Riemann.IConstant.I",
+      "Riemann.IConstant.deltaCollapse"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.IConstant.IRegularization"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/IKernel/KernelDef.lean",
+     "linha": 44,
+     "nome": "Riemann.IKernel.gaussianAtZero",
+     "status": "erro",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "erro": "linha 46: unsolved goals I : ℂ ⊢ sorry () = 1",
+     "coluna": 59,
+     "trecho": ") : gaussianKernel I 0 = 1 := ⟦b⟧y",
+     "preenchimento": {
+      "resultado": "demonstrável",
+      "tatica": "first | (rfl; done) | (decide; done) | (trivial; done) | (simp; done) | (omega; done) | (simp_all; done) | (exact fun _ => trivial; done) | (norm_num; done) | (linarith; done) | (positivity; done) | (ring; done) | (tauto; done) | (aesop; done) | (nlinarith; done) | (intro x; cases x <;> decide; done) | (intro x; cases x <;> simp_all; done) | (intro x y; cases x <;> cases y <;> decide; done) | (constructor <;> simp_all; done) | (exact ⟨_, rfl⟩; done) | (simp [Riemann.IKernel.gaussianKernel]; done) | (simp_all [Riemann.IKernel.gaussianKernel]; done) | (unfold Riemann.IKernel.gaussianKernel; decide; done) | (unfold Riemann.IKernel.gaussianKernel; rfl; done) | (simp [Riemann.IKernel.gaussianKernel]; omega; done) | (intros; simp only [Riemann.IKernel.gaussianKernel]; omega; done) | (intros; simp_all [Riemann.IKernel.gaussianKernel]; done) | (intro x; cases x <;> simp [Riemann.IKernel.gaussianKernel]; done) | (constructor <;> simp [Riemann.IKernel.gaussianKernel]; done) | (norm_num [Riemann.IKernel.gaussianKernel]; done) | (intros; norm_num [Riemann.IKernel.gaussianKernel] at *; done) | (simp [Riemann.IKernel.gaussianKernel]; ring; done) | (unfold Riemann.IKernel.gaussianKernel; ring; done) | (simp [Riemann.IKernel.gaussianKernel]; linarith; done) | (exact?; done)"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/IKernel/ZetaIntegralEq.lean",
+     "linha": 36,
+     "nome": "Riemann.IKernel.zero_integral_equation",
+     "status": "nao_alcancado",
+     "axioms": [],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.IConstant.IRegularization",
+      "Riemann.IKernel.KernelDef"
+     ],
+     "erro": "linha 41: expected token",
+     "coluna": 2,
+     "trecho": "  ⟦∫⟧ t : ℝ, gaussianKernel I t * ",
+     "motivo": "importa Riemann.Core.ZetaDef, Riemann.IConstant.ICore, Riemann.IConstant.IRegularization, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "src/Riemann/IKernel/ZetaIntegralEq.lean",
+     "linha": 66,
+     "nome": "Riemann.IKernel.reflection_zero",
+     "status": "aberto-sorry",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.IKernel.zetaI_functional_equation"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.IConstant.IRegularization",
+      "Riemann.IKernel.KernelDef"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/IKernel/ZetaIntegralEq.lean",
+     "linha": 75,
+     "nome": "Riemann.IKernel.RH_integral_formulation",
+     "status": "nao_alcancado",
+     "axioms": [],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.IConstant.ICore",
+      "Riemann.IConstant.IRegularization",
+      "Riemann.IKernel.KernelDef"
+     ],
+     "erro": "linha 90: function expected at onCriticalLine term has type ?m.2465",
+     "coluna": 32,
+     "trecho": "∀ s : ℂ, isNontrivialZero s → ⟦o⟧nCriticalLine s := by",
+     "motivo": "importa Riemann.Core.ZetaDef, Riemann.IConstant.ICore, Riemann.IConstant.IRegularization, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Nontrivial.lean",
+     "linha": 22,
+     "nome": "Riemann.Zeros.nontrivialInStrip'",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Nontrivial.lean",
+     "linha": 46,
+     "nome": "Riemann.Zeros.zeroClassification",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Nontrivial.lean",
+     "linha": 55,
+     "nome": "Riemann.Zeros.criticalAnomalousExclusive",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Nontrivial.lean",
+     "linha": 77,
+     "nome": "Riemann.Zeros.RH_iff_noAnomalous",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Symmetry.lean",
+     "linha": 14,
+     "nome": "Riemann.Zeros.verticalSymmetry",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical",
+      "Riemann.Zeros.reflectionPair"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.FunctionalEquation",
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 19: no goals to be solved",
+     "coluna": 28,
+     "trecho": "  exact ⟨z', by simp [hz']; ⟦r⟧ing⟩",
+     "motivo": "importa Riemann.Core.FunctionalEquation, Riemann.Core.ZetaDef, Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Symmetry.lean",
+     "linha": 20,
+     "nome": "Riemann.Zeros.horizontalSymmetry",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.FunctionalEquation",
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 24: unknown identifier 'conjugatePair'",
+     "coluna": 22,
+     "trecho": "  obtain ⟨z', hz'⟩ := ⟦c⟧onjugatePair z",
+     "motivo": "importa Riemann.Core.FunctionalEquation, Riemann.Core.ZetaDef, Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Symmetry.lean",
+     "linha": 26,
+     "nome": "Riemann.Zeros.quartetStructure",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.FunctionalEquation",
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 33: unknown constant 'Complex.conj'",
+     "coluna": 11,
+     "trecho": "    z₂.s = ⟦C⟧omplex.conj z.s ∧",
+     "motivo": "importa Riemann.Core.FunctionalEquation, Riemann.Core.ZetaDef, Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Symmetry.lean",
+     "linha": 37,
+     "nome": "Riemann.Zeros.criticalPairStructure",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.FunctionalEquation",
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 41: unknown constant 'Complex.conj'",
+     "coluna": 32,
+     "trecho": "∃ z' : NontrivialZero, z'.s = ⟦C⟧omplex.conj z.s ∧ ",
+     "motivo": "importa Riemann.Core.FunctionalEquation, Riemann.Core.ZetaDef, Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Symmetry.lean",
+     "linha": 44,
+     "nome": "Riemann.Zeros.anomalousBreaksSymmetry",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.FunctionalEquation",
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic",
+      "Riemann.Zeros.Nontrivial"
+     ],
+     "erro": "linha 47: unknown constant 'Complex.conj'",
+     "coluna": 24,
+     "trecho": "  z.s ≠ 1 - z.s ∧ z.s ≠ ⟦C⟧omplex.conj z.s := by",
+     "motivo": "importa Riemann.Core.FunctionalEquation, Riemann.Core.ZetaDef, Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou",
+     "ponte_de_modulo": {
+      "Riemann.Zeros.Nontrivial": "mesmo arquivo que cross.lean.Riemann.Zeros.Nontrivial"
+     }
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Trivial.lean",
+     "linha": 23,
+     "nome": "Riemann.Zeros.negEvenIsZero",
+     "status": "condicional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical",
+      "Riemann.Core.zetaTrivialZeros"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic"
+     ]
+    },
+    {
+     "arquivo": "src/Riemann/Zeros/Trivial.lean",
+     "linha": 28,
+     "nome": "Riemann.Zeros.trivialNotInStrip",
+     "status": "nao_alcancado",
+     "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "Riemann.Core.zetaClassical"
+     ],
+     "dependencia_com_sorry": [
+      "Riemann.Core.ZetaDef",
+      "Riemann.Zeros.Basic"
+     ],
+     "erro": "linha 31: function expected at inCriticalStrip term has type ?m.1098",
+     "coluna": 3,
+     "trecho": "  ¬⟦i⟧nCriticalStrip z.s := by",
+     "motivo": "importa Riemann.Core.ZetaDef, Riemann.Zeros.Basic, que só compila com provas trocadas por sorry; com isso a prova deste teorema não passou"
+    }
+   ],
+   "preenchimento": [
+    {
+     "tipo": "axioma",
+     "nome": "Collapse.SymbolicZeta.zetaI",
+     "enunciado": "Collapse.CollapseComplex → Collapse.CollapseComplex",
+     "resultado": "sem resultado",
+     "tatica": ""
+    },
+    {
+     "tipo": "axioma",
+     "nome": "Riemann.Sim.compute_zeros_external",
+     "enunciado": "ℕ → IO (List ℂ)",
+     "resultado": "sem resultado",
+     "tatica": ""
+    },
+    {
+     "tipo": "axioma",
+     "nome": "Riemann.Sim.verify_functional_equation_external",
+     "enunciado": "ℂ → IO Bool",
+     "resultado": "sem resultado",
+     "tatica": ""
+    },
+    {
+     "tipo": "axioma",
+     "nome": "Riemann.Sim.analyze_i_kernel_spectrum_external",
+     "enunciado": "ℝ → IO (List ℝ)",
+     "resultado": "sem resultado",
+     "tatica": ""
+    },
+    {
+     "tipo": "axioma",
+     "nome": "Riemann.Sim.load_zeros_from_csv",
+     "enunciado": "String → IO (List ℂ)",
+     "resultado": "sem resultado",
+     "tatica": ""
+    },
+    {
+     "tipo": "axioma",
+     "nome": "Collapse.SymbolicZeta.G",
+     "enunciado": "Collapse.CollapseComplex → ℝ",
+     "resultado": "sem resultado",
+     "tatica": ""
+    },
+    {
+     "tipo": "axioma",
+     "nome": "Collapse.SymbolicZeta.functionalEquation",
+     "enunciado": "∀ (s : Collapse.CollapseComplex),   Collapse.SymbolicZeta.zetaI s = Collapse.SymbolicZeta.chiI s * Collapse.SymbolicZeta.zetaI (1 - s)",
+     "resultado": "sem resultado",
+     "tatica": ""
+    },
+    {
+     "tipo": "axioma",
+     "nome": "Collapse.SymbolicZeta.chiClassical",
+     "enunciado": "ℂ → ℂ",
+     "resultado": "sem resultado",
+     "tatica": ""
+    },
+    {
+     "tipo": "axioma",
+     "nome": "Collapse.SymbolicZeta.chiI",
+     "enunciado": "Collapse.CollapseComplex → Collapse.CollapseComplex",
+     "resultado": "sem resultado",
+     "tatica": ""
+    }
+   ],
+   "summary": {
+    "fechado": 88,
+    "aberto-sorry": 1,
+    "condicional": 0
+   },
+   "hora_commit_mvei": 1793828546
+  }
+ ]
+}
