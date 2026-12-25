@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-25",
+  "source_commit": "a31d9ac3fd",
+  "source_blob": "acabc03e844522092257ce395296171634603cfb",
+  "path": "imports/harappan-00-universal/formal/lean/IndusHSCS.lean",
+  "proof_row": 782,
+  "exact_proof": "verbal_absence_temporal",
+  "consumer": "no_narrative_encoding_closed",
+  "former_axioms_proved": [
+    "state_certification",
+    "verbal_absence_temporal",
+    "verbal_absence_action",
+    "verbal_absence_discourse",
+    "no_reversal",
+    "expressive_completeness"
+  ],
+  "former_axioms_refuted": [
+    "rigid_linearity",
+    "closure_required",
+    "unambiguous_parsing"
+  ],
+  "scope": "original exact formal grammar only. Former axioms with false propositions preserved as *_claim and refuted. state_certification existential is vacuous; expressive_completeness ignores entity/object in predicate; absence of temporal operators follows from predicate constantly False, no claim about Indus inscriptions or archaeology. No modification to main; full downstream archive not validated.",
+  "compiler": "Lean 4.19.0",
+  "exit_code": 0,
+  "axioms_log": "IndusHSCS.lean:66:33: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:67:5: warning: unused variable `st`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:78:26: warning: unused variable `op`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:79:25: warning: unused variable `op`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:80:28: warning: unused variable `op`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:208:5: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:236:22: warning: unused variable `op1`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:248:17: warning: unused variable `entity`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:248:24: warning: unused variable `object`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:261:43: warning: unused variable `symbols`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:262:62: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:266:6: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nIndusHSCS.lean:266:24: warning: unused variable `st`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nhscs_is_formal_certification_system :\n  (Sentence → ∃ st, True) ∧\n    (∀ (op : Operator), ¬is_temporal_operator op) ∧\n      ∀ (s : Sentence), has_valid_structure s → s.nucleus.op_type = OperatorType.OBJ\nno_narrative_encoding :\n  (∀ (op : Operator), ¬is_temporal_operator op) →\n    ∀ (s : Sentence), ¬∃ temporal_seq, temporal_seq ≠ [] ∧ ∀ (t : Operator), t ∈ temporal_seq → is_temporal_operator t\noperator_composition_properties (op1 op2 op3 : Operator) :\n  compose_operator (compose_operator op1 op2) op3 = compose_operator op1 (compose_operator op2 op3)\nledger_monotonic (l : Ledger) (st : State) : List.length l < List.length (add_state l st)\nIndusHSCS.lean:307:2: warning: try 'simp at hA' instead of 'simpa using hA'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`\nIndusHSCS.lean:319:7: warning: unused variable `s`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n'state_certification' does not depend on any axioms\n'verbal_absence_temporal' does not depend on any axioms\n'verbal_absence_action' does not depend on any axioms\n'verbal_absence_discourse' does not depend on any axioms\n'no_reversal' does not depend on any axioms\n'expressive_completeness' depends on axioms: [propext, Quot.sound]\n'rigid_linearity_refuted' does not depend on any axioms\n'closure_required_refuted' depends on axioms: [propext]\n'unambiguous_parsing_refuted' does not depend on any axioms\n'no_narrative_encoding_closed' does not depend on any axioms\n'hscs_is_formal_certification_system' does not depend on any axioms\n",
+  "source_blob_new": "193d14fdde8e3e931d3dda241878727c7dd0a140"
+}

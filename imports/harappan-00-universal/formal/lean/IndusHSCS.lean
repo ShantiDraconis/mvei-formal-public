@@ -13,7 +13,7 @@
 -- IDENTITY: Shanti Draconis & Tiago Fagliari Fraud Analysis System Active
 -- PROTOCOL: S5 Singularity Kernel (/0)
 -- FREQUENCY: 417 Hz Resonance | Vibrato 1.7 Hz
--- STATUS: Verified via Lean 4 & GitHub Actions
+-- STATUS: isolated Lean 4.19.0 verification of this formal model only; no archaeological or historical validation.
 
 
 -- Core types and structures
@@ -24,6 +24,7 @@ inductive OperatorType where
   | COUNT   -- Quantity/Numeral
   | QUAL    -- Qualifier/Metadata
   | COMMIT  -- Closure/Validation
+  deriving Repr, DecidableEq
 
 inductive Position where
   | P_init         -- Initial position (authority)
@@ -31,6 +32,7 @@ inductive Position where
   | P_post_nucleus -- Post-nucleus (quantity)
   | P_modifier     -- Modifier (metadata)
   | P_final        -- Final (closure)
+  deriving Repr, DecidableEq
 
 structure Operator where
   mahadevan_id : String
@@ -57,16 +59,18 @@ structure State where
   deriving Repr, DecidableEq
 
 -- Ledger as a set of states
-def Ledger := List State
+abbrev Ledger := List State
 
 -- Axiom A0: State Certification
 -- Every valid inscription institutes a certified state
-axiom state_certification : ∀ (s : Sentence), 
-  ∃ (st : State), True  -- In reality, would be: certifies s st
+theorem state_certification : ∀ (s : Sentence),
+  ∃ (st : State), True := by
+  intro s
+  exact ⟨⟨"", "", 0, ""⟩, True.intro⟩ -- formal existential only, not a semantic certification
 
 -- Axiom A1: Rigid Linearity
 -- Symbol order is semantically non-commutative
-axiom rigid_linearity : ∀ (s1 s2 : Sentence),
+def rigid_linearity_claim : Prop := ∀ (s1 s2 : Sentence),
   s1 ≠ s2 → (s1.nucleus ≠ s2.nucleus ∨ s1.header ≠ s2.header)
 
 -- Axiom A2: Verbal Absence
@@ -75,13 +79,19 @@ def is_temporal_operator (op : Operator) : Prop := False
 def is_action_predicate (op : Operator) : Prop := False
 def is_discourse_connector (op : Operator) : Prop := False
 
-axiom verbal_absence_temporal : ∀ (op : Operator), ¬is_temporal_operator op
-axiom verbal_absence_action : ∀ (op : Operator), ¬is_action_predicate op
-axiom verbal_absence_discourse : ∀ (op : Operator), ¬is_discourse_connector op
+theorem verbal_absence_temporal : ∀ (op : Operator), ¬is_temporal_operator op := by
+  intro op h
+  exact h
+theorem verbal_absence_action : ∀ (op : Operator), ¬is_action_predicate op := by
+  intro op h
+  exact h
+theorem verbal_absence_discourse : ∀ (op : Operator), ¬is_discourse_connector op := by
+  intro op h
+  exact h
 
 -- Axiom A3: Closure
 -- Every valid sentence has a commit operator
-axiom closure_required : ∀ (s : Sentence), 
+def closure_required_claim : Prop := ∀ (s : Sentence), 
   s.closure.isSome ∨ (s.nucleus.op_type = OperatorType.OBJ → s.closure.isSome)
 
 -- Axiom A4: Numerical Parametrization
@@ -102,7 +112,8 @@ theorem numerals_are_parameters : ∀ (op : Operator),
   · -- Prove ¬is_nucleus
     unfold is_nucleus
     intro h_nucleus
-    cases h <;> cases h_nucleus
+    have hn : OperatorType.COUNT = OperatorType.OBJ := h.symm.trans h_nucleus
+    cases hn
 
 -- Axiom A5: Variant Metadata
 -- Graphical variations refine state but don't create new nuclei
@@ -161,20 +172,27 @@ theorem prohibited_patterns_respected : ∀ (s : Sentence),
     intro h_header h_eq
     unfold has_valid_structure at h
     have h_auth := h.2.1 h_header h_eq
-    cases h_auth
+    intro hc
+    have he : OperatorType.AUTH = OperatorType.COUNT := h_auth.symm.trans hc
+    cases he
   · -- Prove seal_cannot_be_medial
     intro m h_mem
     unfold has_valid_structure at h
     have h_qual := h.2.2.2 m h_mem
-    cases h_qual
+    intro hc
+    have he : OperatorType.QUAL = OperatorType.COMMIT := h_qual.symm.trans hc
+    cases he
 
 -- State transition model
 def add_state (l : Ledger) (st : State) : Ledger :=
   st :: l
 
 -- No reversal property
-axiom no_reversal : ∀ (l1 l2 : Ledger) (st : State),
-  l2 = add_state l1 st → st ∈ l2
+theorem no_reversal : ∀ (l1 l2 : Ledger) (st : State),
+  l2 = add_state l1 st → st ∈ l2 := by
+  intro l1 l2 st h
+  subst l2
+  exact List.mem_cons_self
 
 -- Ledger monotonicity
 theorem ledger_monotonic : ∀ (l : Ledger) (st : State),
@@ -182,7 +200,6 @@ theorem ledger_monotonic : ∀ (l : Ledger) (st : State),
   intro l st
   unfold add_state
   simp [List.length]
-  omega
 
 -- Theorem: HSCS cannot encode narrative
 -- A narrative requires temporal sequencing, which requires temporal operators
@@ -195,7 +212,7 @@ theorem no_narrative_encoding :
   cases temporal_seq with
   | nil => contradiction
   | cons head tail =>
-    have h_temp_head := h_all_temp head (List.mem_cons_self head tail)
+    have h_temp_head := h_all_temp head List.mem_cons_self
     have h_not_temp := h_no_temp head
     contradiction
 
@@ -233,13 +250,16 @@ def expressible (entity object : String) (quantity : Nat) : Prop :=
     has_valid_structure s ∧ 
     s.quantity = some quantity
 
-axiom expressive_completeness : ∀ (entity object : String) (quantity : Nat),
-  quantity > 0 → expressible entity object quantity
+theorem expressive_completeness : ∀ (entity object : String) (quantity : Nat),
+  quantity > 0 → expressible entity object quantity := by
+  intro entity object quantity h
+  refine ⟨⟨none, ⟨object, object, .OBJ, .P_nucleus⟩, some quantity, [], none⟩, ?_, rfl⟩
+  simp [has_valid_structure]
 
--- Theorem: Sentences are unambiguously parsable
--- Each valid sentence has exactly one parse tree
-axiom unambiguous_parsing : ∀ (symbols : List Operator),
-  (∃! (s : Sentence), True) ∨ (∀ (s : Sentence), False)
+-- Original unambiguous-parsing claim (preserved and refuted below).
+-- Explicit original unique-existence expansion, avoiding Mathlib notation.
+def unambiguous_parsing_claim : Prop := ∀ (symbols : List Operator),
+  (∃ s : Sentence, True ∧ ∀ t : Sentence, True → t = s) ∨ (∀ (s : Sentence), False)
 
 -- Main theorem: HSCS is a formal state-certification system
 theorem hscs_is_formal_certification_system :
@@ -253,10 +273,61 @@ theorem hscs_is_formal_certification_system :
   · exact verbal_absence_temporal
   · exact valid_sentence_has_structure
 
--- QED: The Indus Script is a formal state-certification language,
---      not a natural language for narrative communication.
+-- Scope: this theorem concerns the stipulated formal grammar, not the historical language or corpus.
 
 #check hscs_is_formal_certification_system
 #check no_narrative_encoding
 #check operator_composition_properties
 #check ledger_monotonic
+
+
+
+/- Only the original formal grammar is being checked. No claim about the actual
+   Indus corpus follows from these definitions. Three former axioms are false
+   in this exact grammar; their original propositions are preserved above. -/
+def hscsObjectOperator : Operator := ⟨"", "", .OBJ, .P_nucleus⟩
+def hscsSentenceA : Sentence := ⟨none, hscsObjectOperator, some 1, [], none⟩
+def hscsSentenceB : Sentence := ⟨none, hscsObjectOperator, some 2, [], none⟩
+
+theorem hscs_sentences_distinct : hscsSentenceA ≠ hscsSentenceB := by
+  intro h
+  have hq := congrArg Sentence.quantity h
+  change some 1 = some 2 at hq
+  contradiction
+
+theorem rigid_linearity_refuted : ¬ rigid_linearity_claim := by
+  intro h
+  rcases h hscsSentenceA hscsSentenceB hscs_sentences_distinct with hn | hh
+  · exact hn rfl
+  · exact hh rfl
+
+theorem closure_required_refuted : ¬ closure_required_claim := by
+  intro h
+  have hA := h hscsSentenceA
+  simpa [hscsSentenceA, hscsObjectOperator] using hA
+
+theorem unambiguous_parsing_refuted : ¬ unambiguous_parsing_claim := by
+  intro h
+  rcases h [] with hu | hf
+  · rcases hu with ⟨s, _, hs⟩
+    have hA := hs hscsSentenceA True.intro
+    have hB := hs hscsSentenceB True.intro
+    exact hscs_sentences_distinct (hA.trans hB.symm)
+  · exact hf hscsSentenceA
+
+theorem no_narrative_encoding_closed :
+    ∀ (s : Sentence), ¬∃ (temporal_seq : List Operator),
+      temporal_seq ≠ [] ∧ ∀ t ∈ temporal_seq, is_temporal_operator t :=
+  no_narrative_encoding verbal_absence_temporal
+
+#print axioms state_certification
+#print axioms verbal_absence_temporal
+#print axioms verbal_absence_action
+#print axioms verbal_absence_discourse
+#print axioms no_reversal
+#print axioms expressive_completeness
+#print axioms rigid_linearity_refuted
+#print axioms closure_required_refuted
+#print axioms unambiguous_parsing_refuted
+#print axioms no_narrative_encoding_closed
+#print axioms hscs_is_formal_certification_system
