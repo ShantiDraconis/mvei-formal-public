@@ -1,0 +1,15 @@
+/-
+Offline compatibility: the two definitions below are identical to Mathlib v4.19.0,
+Mathlib/Logic/Function/Defs.lean, blob b121af878f1a8b1953f501a7f594c0485afa62e9.
+Copyright (c) 2014 Microsoft Corporation. Apache 2.0.
+The proof target atestado does not use either definition.
+-/
+import Lean
+universe u v
+namespace Function
+variable {α : Sort u} {β : Sort v}
+def Injective (f : α → β) : Prop :=
+  ∀ ⦃a₁ a₂⦄, f a₁ = f a₂ → a₁ = a₂
+def Surjective (f : α → β) : Prop :=
+  ∀ b, ∃ a, f a = b
+end Function
